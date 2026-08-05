@@ -5,12 +5,12 @@
 <h1 align="center">Ignacio Mansilla Derqui — Portfolio</h1>
 
 <p align="center">
-  Senior Software Engineer building thoughtful, scalable digital products.
+  Senior Software Engineer and consultant building thoughtful, scalable digital products.
 </p>
 
 ## 👋 About me
 
-I am a Senior Software Engineer who takes ownership beyond the code. I bring
+I am a Senior Software Engineer and consultant who takes ownership beyond the code. I bring
 together product thinking, strong frontend architecture, and pragmatic
 decision-making to turn complex requirements into experiences that are clear,
 reliable, and genuinely useful.
@@ -22,6 +22,8 @@ reliable, and genuinely useful.
 > autonomy, adaptability, and a genuine sense of responsibility for the outcome.
 
 [Read recommendations from people I have worked with on LinkedIn →](https://www.linkedin.com/in/imansilladerqui/details/recommendations/)
+
+[Connect with me on LinkedIn →](https://www.linkedin.com/in/imansilladerqui/)
 
 ## ✨ About this project
 

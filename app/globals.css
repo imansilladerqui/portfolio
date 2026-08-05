@@ -1,16 +1,20 @@
 @import "tailwindcss";
 
 :root {
-  --background: #0d1214;
-  --surface: #141c1f;
-  --line: #223034;
-  --primary: #eaf0f1;
-  --copy: #c7d0d2;
-  --secondary: #b9c4c7;
-  --muted: #7e939a;
-  --faint: #48585d;
-  --teal: #4adec8;
-  --coral: #ff6b4a;
+  --background: #162633;
+  --surface: #1b303e;
+  --line: #2a4654;
+  --primary: #f3f7f8;
+  --copy: #d2dde1;
+  --secondary: #bdcbd1;
+  --muted: #91a8b2;
+  --faint: #79949f;
+  --teal: #04a9c4;
+  --coral: #e0786c;
+  --brand-coral: #d76a5d;
+  --brand-magenta: #df3687;
+  --brand-cyan: #04a9c4;
+  --brand-purple: #8a6495;
 }
 
 @theme inline {
@@ -24,6 +28,10 @@
   --color-faint: var(--faint);
   --color-teal: var(--teal);
   --color-coral: var(--coral);
+  --color-brand-coral: var(--brand-coral);
+  --color-brand-magenta: var(--brand-magenta);
+  --color-brand-cyan: var(--brand-cyan);
+  --color-brand-purple: var(--brand-purple);
   --font-sans: var(--font-inter);
   --font-display: var(--font-space-grotesk);
   --font-mono: var(--font-jetbrains-mono);
@@ -49,6 +57,16 @@ a {
   text-decoration: none;
 }
 
+button,
+summary,
+a {
+  touch-action: manipulation;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
 ::selection {
   background: var(--teal);
   color: var(--background);
@@ -65,14 +83,25 @@ a {
 
 .schematic-grid {
   background-image:
-    linear-gradient(rgb(34 48 52 / 13%) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(34 48 52 / 13%) 1px, transparent 1px);
+    linear-gradient(rgb(42 70 84 / 22%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(42 70 84 / 22%) 1px, transparent 1px);
   background-size: 42px 42px;
   mask-image: radial-gradient(
     ellipse 80% 60% at 50% 0%,
     black 20%,
     transparent 75%
   );
+}
+
+.brand-gradient-text {
+  background-image: linear-gradient(
+    100deg,
+    var(--brand-coral),
+    var(--brand-magenta) 45%,
+    var(--brand-cyan)
+  );
+  background-clip: text;
+  color: transparent;
 }
 
 .fade-up {
@@ -89,6 +118,61 @@ a {
 
 .scroll-arrow {
   animation: pulse-dot 2s ease-in-out infinite;
+}
+
+.signal-pulse {
+  animation: signal-pulse 2.8s ease-in-out var(--signal-delay, 0s) infinite;
+  transform-box: fill-box;
+}
+
+.signal-map {
+  animation: signal-map-orbit 12s ease-in-out var(--signal-delay, 0s) infinite;
+  transform-origin: center;
+}
+
+.signal-node {
+  animation: signal-node-orbit var(--node-duration, 6s) linear
+    var(--node-delay, 0s) infinite;
+  animation-direction: var(--node-direction, normal);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes signal-map-orbit {
+  0%,
+  100% {
+    transform: translate3d(0, -1px, 0) rotate(-0.1deg);
+  }
+  25% {
+    transform: translate3d(1.5px, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, 1px, 0) rotate(0.1deg);
+  }
+  75% {
+    transform: translate3d(-1.5px, 0, 0) rotate(0deg);
+  }
+}
+
+@keyframes signal-node-orbit {
+  from {
+    transform: rotate(0deg) translateX(var(--node-radius)) rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg) translateX(var(--node-radius)) rotate(-360deg);
+  }
+}
+
+@keyframes signal-pulse {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.75);
+  }
+  50% {
+    opacity: 0;
+    transform: scale(1.3);
+  }
 }
 
 @keyframes pulse-dot {
@@ -124,7 +208,10 @@ a {
   }
 
   .fade-up,
-  .scroll-arrow {
+  .scroll-arrow,
+  .signal-pulse,
+  .signal-map,
+  .signal-node {
     animation: none;
   }
 }

@@ -1,9 +1,13 @@
-"use client";
+import type { CSSProperties } from "react";
+import type { SignalPattern } from "@/types/portfolio";
 
-import { useId } from "react";
-import { motion, useReducedMotion } from "motion/react";
+type Node = readonly [number, number, number];
+type Edge = readonly [number, number];
 
-const patterns = {
+const patterns: Record<
+  SignalPattern,
+  { nodes: readonly Node[]; edges: readonly Edge[] }
+> = {
   network: {
     nodes: [
       [0.05, 0.52, 3],
@@ -117,18 +121,24 @@ const patterns = {
   },
 };
 
+interface SignalMapProps {
+  pattern?: SignalPattern;
+  width?: number;
+  height?: number;
+  color?: string;
+  delay?: number;
+}
+
 export const SignalMap = ({
   pattern = "network",
   width = 220,
   height = 54,
   color = "var(--teal)",
   delay = 0,
-}) => {
-  const shouldReduceMotion = useReducedMotion();
-  const gradientId = `signal-${useId().replaceAll(":", "")}`;
-  const map = patterns[pattern] ?? patterns.network;
+}: SignalMapProps) => {
+  const map = patterns[pattern];
   const inset = 8;
-  const point = ([x, y]) => [
+  const point = ([x, y]: Node): [number, number] => [
     inset + x * (width - inset * 2),
     inset + y * (height - inset * 2),
   ];
@@ -136,35 +146,26 @@ export const SignalMap = ({
   return (
     <svg
       aria-hidden="true"
-      className="block h-auto max-w-full overflow-visible"
+      className="signal-map block h-auto max-w-full overflow-visible"
       width={width}
       height={height}
       viewBox={`0 0 ${width} ${height}`}
+      style={{ "--signal-delay": `${delay}s` } as CSSProperties}
     >
-      <defs>
-        <linearGradient id={gradientId} x1="0" x2="1">
-          <stop offset="0" stopColor={color} stopOpacity="0.12" />
-          <stop offset="0.5" stopColor={color} stopOpacity="0.85" />
-          <stop offset="1" stopColor={color} stopOpacity="0.2" />
-        </linearGradient>
-      </defs>
-
       {map.edges.map(([from, to], index) => {
         const [x1, y1] = point(map.nodes[from]);
         const [x2, y2] = point(map.nodes[to]);
 
         return (
-          <motion.line
+          <line
             key={`${from}-${to}`}
             x1={x1}
             y1={y1}
             x2={x2}
             y2={y2}
-            stroke={`url(#${gradientId})`}
+            stroke={color}
+            strokeOpacity={0.18 + (index % 3) * 0.16}
             strokeWidth="1"
-            initial={shouldReduceMotion ? false : { pathLength: 0, opacity: 0 }}
-            animate={{ pathLength: 1, opacity: 1 }}
-            transition={{ duration: 0.7, delay: delay + index * 0.045 }}
           />
         );
       })}
@@ -174,49 +175,42 @@ export const SignalMap = ({
         const radius = node[2];
 
         return (
-          <g key={`${cx}-${cy}`}>
+          <g
+            key={`${cx}-${cy}`}
+            className="signal-node"
+            style={
+              {
+                "--node-delay": `${delay + index * 0.18}s`,
+                "--node-duration": `${5.5 + (index % 3) * 1.25}s`,
+                "--node-radius": `${1.2 + (index % 3) * 0.45}px`,
+                "--node-direction": index % 2 === 0 ? "normal" : "reverse",
+              } as CSSProperties
+            }
+          >
             {radius >= 3 && (
-              <motion.circle
+              <circle
+                className="signal-pulse"
                 cx={cx}
                 cy={cy}
                 r={radius + 5}
                 fill="none"
                 stroke={color}
                 strokeWidth="0.75"
-                initial={
-                  shouldReduceMotion ? false : { scale: 0.4, opacity: 0 }
+                opacity="0.25"
+                style={
+                  {
+                    "--signal-delay": `${delay + index * 0.12}s`,
+                    transformOrigin: `${cx}px ${cy}px`,
+                  } as CSSProperties
                 }
-                animate={
-                  shouldReduceMotion
-                    ? { scale: 1, opacity: 0.2 }
-                    : { scale: [0.7, 1.25, 0.7], opacity: [0.35, 0, 0.35] }
-                }
-                transition={
-                  shouldReduceMotion
-                    ? { duration: 0 }
-                    : {
-                        duration: 2.8,
-                        delay: delay + index * 0.12,
-                        repeat: Number.POSITIVE_INFINITY,
-                      }
-                }
-                style={{ transformOrigin: `${cx}px ${cy}px` }}
               />
             )}
-            <motion.circle
+            <circle
               cx={cx}
               cy={cy}
               r={radius}
               fill={color}
-              initial={shouldReduceMotion ? false : { scale: 0, opacity: 0 }}
-              animate={{ scale: 1, opacity: radius >= 3 ? 1 : 0.72 }}
-              transition={{
-                type: "spring",
-                stiffness: 260,
-                damping: 18,
-                delay: delay + 0.15 + index * 0.06,
-              }}
-              style={{ transformOrigin: `${cx}px ${cy}px` }}
+              opacity={radius >= 3 ? 1 : 0.72}
             />
           </g>
         );

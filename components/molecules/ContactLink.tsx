@@ -1,13 +1,19 @@
-import { Mail } from "lucide-react";
-import { FaGithub, FaLinkedinIn } from "react-icons/fa";
+import { GithubIcon, LinkedinIcon, MailIcon } from "@/components/atoms/Icons";
+import type { ContactLink as ContactLinkData } from "@/types/portfolio";
 
 const icons = {
-  email: Mail,
-  github: FaGithub,
-  linkedin: FaLinkedinIn,
+  email: MailIcon,
+  github: GithubIcon,
+  linkedin: LinkedinIcon,
 };
 
-export const ContactLink = ({ item, externalLinkLabel }) => {
+export const ContactLink = ({
+  item,
+  externalLinkLabel,
+}: {
+  item: ContactLinkData;
+  externalLinkLabel: string;
+}) => {
   const Icon = icons[item.type];
   const content = (
     <>
@@ -25,7 +31,7 @@ export const ContactLink = ({ item, externalLinkLabel }) => {
   return (
     <a
       href={item.href}
-      className={`${className} cursor-default transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal`}
+      className={`${className} transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal`}
       target={isExternal ? "_blank" : undefined}
       rel={isExternal ? "noopener noreferrer" : undefined}
       aria-label={isExternal ? `${item.label} ${externalLinkLabel}` : undefined}

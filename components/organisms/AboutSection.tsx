@@ -1,19 +1,25 @@
 import { SectionHeading } from "@/components/atoms/SectionHeading";
+import type { Portfolio } from "@/types/portfolio";
 
-export const AboutSection = ({ about }) => {
+export const AboutSection = ({ about }: { about: Portfolio["about"] }) => {
   return (
     <section
       id="about"
       className="section-shell scroll-mt-6"
       aria-labelledby="about-title"
     >
-      <div id="about-title">
-        <SectionHeading number={about.sectionNumber} title={about.title} />
-      </div>
+      <SectionHeading
+        id="about-title"
+        number={about.sectionNumber}
+        title={about.title}
+      />
       <div className="grid gap-10 sm:grid-cols-5">
         <div className="space-y-4 sm:col-span-3">
-          {about.paragraphs.map((paragraph) => (
-            <p key={paragraph} className="text-base leading-[1.8] text-copy">
+          {about.paragraphs.map((paragraph, index) => (
+            <p
+              key={`${about.sectionNumber}-${index}`}
+              className="text-base leading-[1.8] text-copy"
+            >
               {paragraph}
             </p>
           ))}

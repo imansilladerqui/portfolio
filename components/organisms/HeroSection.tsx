@@ -1,9 +1,15 @@
-import { ArrowDown } from "lucide-react";
 import { Eyebrow } from "@/components/atoms/Eyebrow";
+import { ArrowDownIcon } from "@/components/atoms/Icons";
 import { SignalMap } from "@/components/atoms/SignalMap";
 import { Tag } from "@/components/atoms/Tag";
+import type { Portfolio } from "@/types/portfolio";
 
-export const HeroSection = ({ identity, hero }) => {
+interface HeroSectionProps {
+  identity: Portfolio["identity"];
+  hero: Portfolio["hero"];
+}
+
+export const HeroSection = ({ identity, hero }: HeroSectionProps) => {
   return (
     <header
       id="top"
@@ -16,7 +22,7 @@ export const HeroSection = ({ identity, hero }) => {
             {line}
           </span>
         ))}
-        <span className="text-teal">{identity.highlightedName}</span>
+        <span className="brand-gradient-text">{identity.highlightedName}</span>
       </h1>
 
       <div className="my-8 w-full max-w-3xl overflow-hidden">
@@ -34,13 +40,21 @@ export const HeroSection = ({ identity, hero }) => {
           <Tag key={technology}>{technology}</Tag>
         ))}
       </div>
-      <a
-        href="#about"
-        className="mt-14 inline-flex cursor-default items-center gap-2 font-mono text-[11px] text-faint transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal"
-      >
-        <ArrowDown aria-hidden="true" className="scroll-arrow size-3.5" />
-        {hero.scrollLabel}
-      </a>
+      <div className="fade-up fade-delay-2 mt-10 flex flex-wrap items-center gap-4">
+        <a
+          href="#contact"
+          className="rounded-sm bg-brand-cyan px-5 py-3 font-mono text-xs font-semibold text-background transition-colors hover:bg-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal"
+        >
+          {hero.primaryCta}
+        </a>
+        <a
+          href="#experience"
+          className="inline-flex items-center gap-2 rounded-sm px-2 py-3 font-mono text-xs text-muted transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal"
+        >
+          <ArrowDownIcon aria-hidden="true" className="scroll-arrow size-3.5" />
+          {hero.secondaryCta}
+        </a>
+      </div>
     </header>
   );
 };

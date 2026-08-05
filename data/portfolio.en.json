@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "Ignacio Mansilla Derqui | Senior Software Engineer",
-    "description": "Senior Software Engineer specializing in React, Next.js, React Native, and scalable digital products."
+    "title": "Ignacio Mansilla Derqui | Senior Software Engineer & Consultant",
+    "description": "Senior Software Engineer building scalable web and mobile products."
   },
   "identity": {
     "initials": "IMD",
@@ -12,17 +12,21 @@
   },
   "a11y": {
     "mainNavigation": "Main navigation",
-    "backToTop": "Back to top"
+    "backToTop": "Back to top",
+    "skipToContent": "Skip to main content",
+    "menu": "Menu",
+    "languageSwitcher": "Language"
   },
   "navigation": [
     { "label": "ABOUT", "href": "#about" },
     { "label": "EXPERIENCE", "href": "#experience" },
     { "label": "STACK", "href": "#skills" },
+    { "label": "RESULTS", "href": "#results" },
     { "label": "CONTACT", "href": "#contact" }
   ],
   "hero": {
-    "domains": "web3 → healthtech → broadcast → startup",
-    "description": "Eight years building SaaS products, from early-stage startups to global platforms. I turn complex systems — sports tokens, clinical imaging, and broadcast platforms — into experiences people actually use.",
+    "domains": "web3 → healthtech → broadcast → startups",
+    "description": "I turn complex workflows into scalable web and mobile products, from MVPs to platforms used by millions.",
     "technologies": [
       "React",
       "React Native",
@@ -31,20 +35,21 @@
       "Python",
       "TypeScript"
     ],
-    "scrollLabel": "scroll"
+    "primaryCta": "Discuss a project",
+    "secondaryCta": "Explore my work"
   },
   "about": {
     "sectionNumber": "01",
     "title": "About me",
     "paragraphs": [
-      "I enjoy owning problems end to end: understanding people's needs, shaping technical solutions, and delivering performant, scalable experiences with measurable business impact.",
-      "Throughout my career, I have worked closely with Product, Design, and Backend teams to simplify complex workflows, improve engineering quality, and launch features used by thousands of people.",
-      "I am passionate about building maintainable systems — including cross-platform mobile apps with React Native — that help teams move faster, making pragmatic technical decisions that balance product goals with long-term sustainability."
+      "I build complex digital products without turning them into systems that are hard to maintain.",
+      "For more than eight years, I have worked across Web3, health, entertainment, and startups, leading web and mobile solutions from definition to production.",
+      "I combine product judgment with technical depth to help teams make better decisions, ship faster, and scale with confidence."
     ],
     "stats": [
       { "value": "8+", "label": "years of experience" },
       { "value": "4", "label": "domains: Web3, health, media, and fintech" },
-      { "value": "1M+", "label": "users impacted in production" }
+      { "value": "3M+", "label": "users reached in production" }
     ]
   },
   "experienceSection": {
@@ -60,12 +65,12 @@
       "signal": "network",
       "summary": "Fan Token platform: a Web3 product used by sports clubs and millions of fans around the world.",
       "bullets": [
-        "Led frontend architecture and the delivery of strategic initiatives with Product, Design, and Backend from end to end.",
-        "Drove technical decisions focused on scalability, maintainability, and developer experience.",
-        "Built and maintained cross-platform mobile features with React Native, extending the experience to iOS and Android.",
-        "Designed APIs and backend services in PHP when needed, reducing dependencies between teams.",
-        "Redesigned rendering strategies and frontend architecture, improving performance and code scalability.",
-        "Mentored through code reviews and technical discussions, helping establish strong engineering practices across the team."
+        "Led frontend architecture and strategic delivery with Product, Design, and Backend.",
+        "Drove decisions around scalability, maintainability, and developer experience.",
+        "Built cross-platform React Native features for iOS and Android.",
+        "Designed PHP APIs and services that reduced cross-team dependencies.",
+        "Improved performance through new rendering strategies and architecture.",
+        "Mentored engineers through reviews and technical discussions."
       ]
     },
     {
@@ -76,10 +81,10 @@
       "signal": "hub",
       "summary": "Medical imaging SaaS platform used by researchers and clinicians in clinical trials and neuroscience research.",
       "bullets": [
-        "Led frontend development for a SaaS platform supporting clinical trials and neuroscience research.",
-        "Built high-performance React applications capable of visualizing and manipulating large volumes of data while remaining responsive.",
-        "Collaborated with researchers, designers, and backend engineers to turn complex medical workflows into intuitive experiences.",
-        "Drove architectural improvements that reduced technical debt and gave the team greater confidence when shipping features."
+        "Led frontend development for clinical trials and neuroscience research.",
+        "Built responsive React tools for large medical datasets.",
+        "Simplified medical workflows with researchers, Design, and Backend.",
+        "Reduced technical debt through architectural improvements."
       ]
     },
     {
@@ -90,9 +95,9 @@
       "signal": "cluster",
       "summary": "Digital products from MVP to production for startups across fintech, healthcare, education, and media.",
       "bullets": [
-        "Worked directly with founders and product owners to define MVPs and iterate quickly toward production.",
-        "Built cross-platform mobile MVPs with React Native, accelerating time to market on iOS and Android from a single codebase.",
-        "Owned the full software lifecycle: technical design, implementation, deployment, and customer support."
+        "Defined and shipped MVPs directly with founders and product owners.",
+        "Built React Native MVPs for iOS and Android.",
+        "Owned design, implementation, deployment, and customer support."
       ]
     },
     {
@@ -103,10 +108,10 @@
       "signal": "orbit",
       "summary": "Digital experiences for millions of entertainment users around the world.",
       "bullets": [
-        "Contributed to large-scale digital products, delivering polished, high-performance user experiences.",
-        "Collaborated with senior engineers, designers, and product stakeholders on customer-facing features.",
-        "Owned frontend initiatives from implementation through release.",
-        "Strengthened engineering practices centered on clean architecture and collaborative work in an Agile environment."
+        "Built polished experiences for global digital products.",
+        "Delivered customer-facing features with Engineering, Design, and Product.",
+        "Owned frontend initiatives from implementation to release.",
+        "Improved engineering practices and architecture."
       ]
     }
   ],
@@ -160,19 +165,20 @@
   ],
   "results": {
     "sectionNumber": "04",
-    "title": "Results",
+    "title": "Selected impact",
     "items": [
-      "Led frontend initiatives across Web3, Health, and FinTech products.",
-      "Built applications used by researchers, clinicians, and millions of fans.",
-      "Took products from MVP to production, including mobile apps built with React Native.",
-      "Collaborated directly with Product Managers and Designers on technical solutions.",
-      "Designed APIs and frontend architectures focused on scalability and maintainability."
+      "Led frontend architecture for Fan Token products used by millions.",
+      "Built responsive React tools for large medical datasets.",
+      "Shipped React Native products for iOS and Android.",
+      "Took startup products from discovery to production.",
+      "Designed architectures and APIs that reduced team dependencies."
     ]
   },
   "contact": {
     "sectionNumber": "05",
     "title": "Contact",
-    "headline": "Let's turn your next idea into a product people want to use.",
+    "headline": "Let's move your product forward.",
+    "supportingText": "If you need senior expertise to define, build, or scale a web or mobile product, let's talk.",
     "footerNote": "Made with care by Ignacio Mansilla Derqui.",
     "externalLinkLabel": "(opens in a new tab)",
     "links": [

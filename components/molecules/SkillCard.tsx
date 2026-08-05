@@ -1,7 +1,8 @@
 import { SignalMap } from "@/components/atoms/SignalMap";
 import { Tag } from "@/components/atoms/Tag";
+import type { Skill } from "@/types/portfolio";
 
-export const SkillCard = ({ skill }) => {
+export const SkillCard = ({ skill }: { skill: Skill }) => {
   return (
     <article className="rounded-md border border-line bg-surface p-6">
       <h3 className="mb-4 font-mono text-xs tracking-[0.1em] text-teal">
