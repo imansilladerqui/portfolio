@@ -1,0 +1,196 @@
+{
+  "meta": {
+    "title": "Ignacio Mansilla Derqui | Senior Software Engineer",
+    "description": "Senior Software Engineer specializing in React, Next.js, React Native, and scalable digital products."
+  },
+  "identity": {
+    "initials": "IMD",
+    "name": "Ignacio Mansilla Derqui",
+    "nameLines": ["IGNACIO", "MANSILLA"],
+    "highlightedName": "DERQUI",
+    "role": "Senior Software Engineer"
+  },
+  "a11y": {
+    "mainNavigation": "Main navigation",
+    "backToTop": "Back to top"
+  },
+  "navigation": [
+    { "label": "ABOUT", "href": "#about" },
+    { "label": "EXPERIENCE", "href": "#experience" },
+    { "label": "STACK", "href": "#skills" },
+    { "label": "CONTACT", "href": "#contact" }
+  ],
+  "hero": {
+    "domains": "web3 → healthtech → broadcast → startup",
+    "description": "Eight years building SaaS products, from early-stage startups to global platforms. I turn complex systems — sports tokens, clinical imaging, and broadcast platforms — into experiences people actually use.",
+    "technologies": [
+      "React",
+      "React Native",
+      "Node",
+      "PHP",
+      "Python",
+      "TypeScript"
+    ],
+    "scrollLabel": "scroll"
+  },
+  "about": {
+    "sectionNumber": "01",
+    "title": "About me",
+    "paragraphs": [
+      "I enjoy owning problems end to end: understanding people's needs, shaping technical solutions, and delivering performant, scalable experiences with measurable business impact.",
+      "Throughout my career, I have worked closely with Product, Design, and Backend teams to simplify complex workflows, improve engineering quality, and launch features used by thousands of people.",
+      "I am passionate about building maintainable systems — including cross-platform mobile apps with React Native — that help teams move faster, making pragmatic technical decisions that balance product goals with long-term sustainability."
+    ],
+    "stats": [
+      { "value": "8+", "label": "years of experience" },
+      { "value": "4", "label": "domains: Web3, health, media, and fintech" },
+      { "value": "1M+", "label": "users impacted in production" }
+    ]
+  },
+  "experienceSection": {
+    "sectionNumber": "02",
+    "title": "Experience"
+  },
+  "experience": [
+    {
+      "company": "Socios.com / Chiliz / Fantokens.com",
+      "role": "Senior Frontend Engineer",
+      "period": "2023 — Present",
+      "tag": "WEB3 · MILLIONS OF USERS",
+      "signal": "network",
+      "summary": "Fan Token platform: a Web3 product used by sports clubs and millions of fans around the world.",
+      "bullets": [
+        "Led frontend architecture and the delivery of strategic initiatives with Product, Design, and Backend from end to end.",
+        "Drove technical decisions focused on scalability, maintainability, and developer experience.",
+        "Built and maintained cross-platform mobile features with React Native, extending the experience to iOS and Android.",
+        "Designed APIs and backend services in PHP when needed, reducing dependencies between teams.",
+        "Redesigned rendering strategies and frontend architecture, improving performance and code scalability.",
+        "Mentored through code reviews and technical discussions, helping establish strong engineering practices across the team."
+      ]
+    },
+    {
+      "company": "Qmenta",
+      "role": "Senior Frontend Engineer",
+      "period": "2020 — 2023",
+      "tag": "HEALTHTECH · MEDICAL IMAGING",
+      "signal": "hub",
+      "summary": "Medical imaging SaaS platform used by researchers and clinicians in clinical trials and neuroscience research.",
+      "bullets": [
+        "Led frontend development for a SaaS platform supporting clinical trials and neuroscience research.",
+        "Built high-performance React applications capable of visualizing and manipulating large volumes of data while remaining responsive.",
+        "Collaborated with researchers, designers, and backend engineers to turn complex medical workflows into intuitive experiences.",
+        "Drove architectural improvements that reduced technical debt and gave the team greater confidence when shipping features."
+      ]
+    },
+    {
+      "company": "Paisanos.io",
+      "role": "Senior Software Engineer",
+      "period": "2019 — 2020",
+      "tag": "STARTUPS · FINTECH / HEALTHTECH / EDTECH",
+      "signal": "cluster",
+      "summary": "Digital products from MVP to production for startups across fintech, healthcare, education, and media.",
+      "bullets": [
+        "Worked directly with founders and product owners to define MVPs and iterate quickly toward production.",
+        "Built cross-platform mobile MVPs with React Native, accelerating time to market on iOS and Android from a single codebase.",
+        "Owned the full software lifecycle: technical design, implementation, deployment, and customer support."
+      ]
+    },
+    {
+      "company": "Warner Bros TV",
+      "role": "Frontend Engineer",
+      "period": "2018 — 2019",
+      "tag": "ENTERTAINMENT · GLOBAL SCALE",
+      "signal": "orbit",
+      "summary": "Digital experiences for millions of entertainment users around the world.",
+      "bullets": [
+        "Contributed to large-scale digital products, delivering polished, high-performance user experiences.",
+        "Collaborated with senior engineers, designers, and product stakeholders on customer-facing features.",
+        "Owned frontend initiatives from implementation through release.",
+        "Strengthened engineering practices centered on clean architecture and collaborative work in an Agile environment."
+      ]
+    }
+  ],
+  "skillsSection": {
+    "sectionNumber": "03",
+    "title": "Stack"
+  },
+  "skills": [
+    {
+      "group": "FRONTEND",
+      "signal": "orbit",
+      "items": [
+        "React",
+        "React Native",
+        "Next.js",
+        "TypeScript",
+        "React Query",
+        "Redux",
+        "Jest",
+        "Testing Library",
+        "Accessibility"
+      ]
+    },
+    {
+      "group": "ENGINEERING",
+      "signal": "hub",
+      "items": [
+        "Design Systems",
+        "REST APIs",
+        "SSR",
+        "CI/CD",
+        "Code Reviews",
+        "Agile",
+        "Product Discovery",
+        "Mentoring"
+      ]
+    },
+    {
+      "group": "BACKEND",
+      "signal": "network",
+      "items": [
+        "Node.js",
+        "Nest",
+        "PHP",
+        "Laravel",
+        "Symfony",
+        "Python",
+        "Unit Testing"
+      ]
+    }
+  ],
+  "results": {
+    "sectionNumber": "04",
+    "title": "Results",
+    "items": [
+      "Led frontend initiatives across Web3, Health, and FinTech products.",
+      "Built applications used by researchers, clinicians, and millions of fans.",
+      "Took products from MVP to production, including mobile apps built with React Native.",
+      "Collaborated directly with Product Managers and Designers on technical solutions.",
+      "Designed APIs and frontend architectures focused on scalability and maintainability."
+    ]
+  },
+  "contact": {
+    "sectionNumber": "05",
+    "title": "Contact",
+    "headline": "Let's turn your next idea into a product people want to use.",
+    "footerNote": "Made with care by Ignacio Mansilla Derqui.",
+    "externalLinkLabel": "(opens in a new tab)",
+    "links": [
+      {
+        "type": "email",
+        "label": "imansilladerqui@hotmail.com",
+        "href": "mailto:imansilladerqui@hotmail.com"
+      },
+      {
+        "type": "github",
+        "label": "/imansilladerqui",
+        "href": "https://github.com/imansilladerqui"
+      },
+      {
+        "type": "linkedin",
+        "label": "/imansilladerqui",
+        "href": "https://linkedin.com/in/imansilladerqui"
+      }
+    ]
+  }
+}

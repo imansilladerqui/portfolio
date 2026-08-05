@@ -1,0 +1,199 @@
+{
+  "meta": {
+    "title": "Ignacio Mansilla Derqui | Senior Software Engineer",
+    "description": "Senior Software Engineer especializado en React, Next.js, React Native y productos digitales escalables."
+  },
+  "identity": {
+    "initials": "IMD",
+    "name": "Ignacio Mansilla Derqui",
+    "nameLines": ["IGNACIO", "MANSILLA"],
+    "highlightedName": "DERQUI",
+    "role": "Senior Software Engineer"
+  },
+  "a11y": {
+    "mainNavigation": "Navegación principal",
+    "backToTop": "Volver al inicio"
+  },
+  "navigation": [
+    { "label": "ABOUT", "href": "#about" },
+    { "label": "EXPERIENCIA", "href": "#experience" },
+    { "label": "STACK", "href": "#skills" },
+    { "label": "CONTACTO", "href": "#contact" }
+  ],
+  "hero": {
+    "domains": "web3 → healthtech → broadcast → startup",
+    "description": "Ocho años construyendo productos SaaS, desde startups en etapa temprana hasta plataformas globales. Traduzco sistemas complejos — tokens deportivos, imagen clínica, plataformas de broadcast — en experiencias que la gente realmente usa.",
+    "technologies": [
+      "React",
+      "React Native",
+      "Node",
+      "PHP",
+      "Python",
+      "TypeScript"
+    ],
+    "scrollLabel": "scroll"
+  },
+  "about": {
+    "sectionNumber": "01",
+    "title": "Sobre mí",
+    "paragraphs": [
+      "Disfruto de ser dueño de los problemas de punta a punta: entender las necesidades de las personas, dar forma a soluciones técnicas y entregar experiencias performantes y escalables con impacto medible en el negocio.",
+      "A lo largo de mi carrera trabajé de cerca con equipos de Producto, Diseño y Backend para simplificar flujos complejos, mejorar la calidad de ingeniería y lanzar funcionalidades usadas por miles de personas.",
+      "Me apasiona construir sistemas mantenibles — incluyendo apps móviles multiplataforma con React Native — que permiten a los equipos moverse más rápido, tomando decisiones técnicas pragmáticas que equilibran los objetivos de producto con la sostenibilidad a largo plazo."
+    ],
+    "stats": [
+      { "value": "8+", "label": "años de experiencia" },
+      {
+        "value": "4",
+        "label": "dominios distintos: Web3, salud, media, fintech"
+      },
+      { "value": "1M+", "label": "usuarios impactados en producción" }
+    ]
+  },
+  "experienceSection": {
+    "sectionNumber": "02",
+    "title": "Experiencia"
+  },
+  "experience": [
+    {
+      "company": "Socios.com / Chiliz / Fantokens.com",
+      "role": "Senior Frontend Engineer",
+      "period": "2023 — Presente",
+      "tag": "WEB3 · MILLONES DE USUARIOS",
+      "signal": "network",
+      "summary": "Plataforma Fan Tokens: un producto Web3 usado por clubes deportivos y millones de aficionados en todo el mundo.",
+      "bullets": [
+        "Lideré la arquitectura frontend y la entrega de iniciativas estratégicas junto a Producto, Diseño y Backend, de principio a fin.",
+        "Definí decisiones técnicas priorizando escalabilidad, mantenibilidad y experiencia de desarrollo.",
+        "Construí y mantuve funcionalidades móviles multiplataforma con React Native, extendiendo la experiencia a iOS y Android.",
+        "Diseñé APIs y servicios backend en PHP cuando fue necesario, reduciendo dependencias entre equipos.",
+        "Rediseñé estrategias de renderizado y arquitectura frontend, mejorando el rendimiento y la escalabilidad del código.",
+        "Hice mentoría a través de code reviews y discusiones técnicas, ayudando a establecer buenas prácticas en el equipo."
+      ]
+    },
+    {
+      "company": "Qmenta",
+      "role": "Senior Frontend Engineer",
+      "period": "2020 — 2023",
+      "tag": "HEALTHTECH · IMAGEN MÉDICA",
+      "signal": "hub",
+      "summary": "Plataforma SaaS de imagen médica usada por investigadores y clínicos en ensayos clínicos e investigación en neurociencia.",
+      "bullets": [
+        "Lideré el desarrollo frontend de una plataforma SaaS para ensayos clínicos e investigación en neurociencia.",
+        "Construí aplicaciones React de alto rendimiento capaces de visualizar y manipular grandes volúmenes de datos manteniendo la fluidez.",
+        "Colaboré con investigadores, diseñadores e ingenieros backend para simplificar flujos médicos complejos en experiencias intuitivas.",
+        "Impulsé mejoras de arquitectura que redujeron la deuda técnica y dieron más confianza al equipo para lanzar features."
+      ]
+    },
+    {
+      "company": "Paisanos.io",
+      "role": "Senior Software Engineer",
+      "period": "2019 — 2020",
+      "tag": "STARTUPS · FINTECH / HEALTHTECH / EDTECH",
+      "signal": "cluster",
+      "summary": "Productos digitales desde el MVP hasta producción para startups de fintech, salud, educación y media.",
+      "bullets": [
+        "Trabajé directamente con founders y product owners para definir MVPs e iterar rápido hacia producción.",
+        "Construí MVPs móviles multiplataforma con React Native, acelerando el time-to-market en iOS y Android desde un único código.",
+        "Fui responsable del ciclo de vida completo del software: diseño técnico, implementación, despliegue y soporte al cliente."
+      ]
+    },
+    {
+      "company": "Warner Bros TV",
+      "role": "Frontend Engineer",
+      "period": "2018 — 2019",
+      "tag": "ENTERTAINMENT · ESCALA GLOBAL",
+      "signal": "orbit",
+      "summary": "Experiencias digitales para millones de usuarios de entretenimiento en todo el mundo.",
+      "bullets": [
+        "Contribuí a productos digitales a gran escala, entregando experiencias de usuario cuidadas y de alto rendimiento.",
+        "Colaboré con ingenieros senior, diseñadores y stakeholders de producto en funcionalidades cara al usuario.",
+        "Tomé propiedad de iniciativas frontend desde la implementación hasta el release.",
+        "Fortalecí prácticas de ingeniería centradas en arquitectura limpia y trabajo colaborativo en un entorno Agile."
+      ]
+    }
+  ],
+  "skillsSection": {
+    "sectionNumber": "03",
+    "title": "Stack"
+  },
+  "skills": [
+    {
+      "group": "FRONTEND",
+      "signal": "orbit",
+      "items": [
+        "React",
+        "React Native",
+        "Next.js",
+        "TypeScript",
+        "React Query",
+        "Redux",
+        "Jest",
+        "Testing Library",
+        "Accessibility"
+      ]
+    },
+    {
+      "group": "ENGINEERING",
+      "signal": "hub",
+      "items": [
+        "Design Systems",
+        "REST APIs",
+        "SSR",
+        "CI/CD",
+        "Code Reviews",
+        "Agile",
+        "Product Discovery",
+        "Mentoring"
+      ]
+    },
+    {
+      "group": "BACKEND",
+      "signal": "network",
+      "items": [
+        "Node.js",
+        "Nest",
+        "PHP",
+        "Laravel",
+        "Symfony",
+        "Python",
+        "Unit Testing"
+      ]
+    }
+  ],
+  "results": {
+    "sectionNumber": "04",
+    "title": "Resultados",
+    "items": [
+      "Lideré iniciativas frontend en productos de Web3, Salud y FinTech.",
+      "Construí aplicaciones usadas por investigadores, clínicos y millones de fans.",
+      "Llevé productos de MVP a producción, incluyendo apps móviles con React Native.",
+      "Colaboré directamente con Product Managers y Diseñadores en soluciones técnicas.",
+      "Diseñé APIs y arquitecturas frontend enfocadas en escalabilidad y mantenibilidad."
+    ]
+  },
+  "contact": {
+    "sectionNumber": "05",
+    "title": "Contacto",
+    "headline": "Convirtamos tu próxima idea en un producto que la gente quiera usar.",
+    "footerNote": "Hecho con cariño por Ignacio Mansilla Derqui.",
+    "externalLinkLabel": "(se abre en una pestaña nueva)",
+    "links": [
+      {
+        "type": "email",
+        "label": "imansilladerqui@hotmail.com",
+        "href": "mailto:imansilladerqui@hotmail.com"
+      },
+      {
+        "type": "github",
+        "label": "/imansilladerqui",
+        "href": "https://github.com/imansilladerqui"
+      },
+      {
+        "type": "linkedin",
+        "label": "/imansilladerqui",
+        "href": "https://linkedin.com/in/imansilladerqui"
+      }
+    ]
+  }
+}
