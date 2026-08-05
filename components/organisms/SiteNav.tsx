@@ -1,5 +1,8 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
 import type { Locale, Portfolio } from "@/types/portfolio";
 
 interface SiteNavProps {
@@ -11,9 +14,11 @@ interface SiteNavProps {
 const LanguageSwitcher = ({
   locale,
   label,
+  hash,
 }: {
   locale: Locale;
   label: string;
+  hash: string;
 }) => (
   <div
     aria-label={label}
@@ -22,7 +27,7 @@ const LanguageSwitcher = ({
     {(["en", "es"] as const).map((language) => (
       <Link
         key={language}
-        href={`/${language}`}
+        href={`/${language}${hash}`}
         hrefLang={language}
         lang={language}
         aria-current={locale === language ? "page" : undefined}
@@ -35,6 +40,18 @@ const LanguageSwitcher = ({
 );
 
 export const SiteNav = ({ items, labels, locale }: SiteNavProps) => {
+  const detailsRef = useRef<HTMLDetailsElement>(null);
+  const [hash, setHash] = useState("");
+
+  useEffect(() => {
+    const updateHash = () => setHash(window.location.hash);
+    updateHash();
+    window.addEventListener("hashchange", updateHash);
+    return () => window.removeEventListener("hashchange", updateHash);
+  }, []);
+
+  const closeMenu = () => detailsRef.current?.removeAttribute("open");
+
   return (
     <nav
       aria-label={labels.mainNavigation}
@@ -64,12 +81,20 @@ export const SiteNav = ({ items, labels, locale }: SiteNavProps) => {
             {item.label}
           </a>
         ))}
-        <LanguageSwitcher locale={locale} label={labels.languageSwitcher} />
+        <LanguageSwitcher
+          locale={locale}
+          label={labels.languageSwitcher}
+          hash={hash}
+        />
       </div>
       <div className="flex items-center gap-3 md:hidden">
-        <LanguageSwitcher locale={locale} label={labels.languageSwitcher} />
-        <details className="nav-menu relative">
-          <summary className="cursor-pointer list-none rounded-sm border border-line px-3 py-2 font-mono text-xs text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal">
+        <LanguageSwitcher
+          locale={locale}
+          label={labels.languageSwitcher}
+          hash={hash}
+        />
+        <details ref={detailsRef} className="relative">
+          <summary className="flex min-h-11 cursor-pointer list-none items-center rounded-sm border border-line px-3 py-2 font-mono text-xs text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal">
             {labels.menu}
           </summary>
           <div className="absolute top-[calc(100%+0.5rem)] right-0 flex min-w-44 flex-col rounded-sm border border-line bg-background/95 p-2 shadow-xl backdrop-blur">
@@ -77,6 +102,7 @@ export const SiteNav = ({ items, labels, locale }: SiteNavProps) => {
               <a
                 key={item.href}
                 href={item.href}
+                onClick={closeMenu}
                 className="rounded-sm px-3 py-2.5 font-mono text-xs text-muted transition-colors hover:bg-surface hover:text-primary focus-visible:outline-2 focus-visible:outline-teal"
               >
                 {item.label}

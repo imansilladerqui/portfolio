@@ -1,14 +1,26 @@
 import { ImageResponse } from "next/og";
+import { getPortfolioByLocale, hasLocale } from "@/lib/i18n";
 
-export const alt =
-  "Ignacio Mansilla Derqui — Senior Software Engineer and Consultant";
+export const alt = "Ignacio Mansilla Derqui — Senior Software Engineer";
 export const size = {
   width: 1200,
   height: 630,
 };
 export const contentType = "image/png";
 
-export const OpenGraphImage = () => {
+export const OpenGraphImage = async ({
+  params,
+}: {
+  params: Promise<{ lang: string }>;
+}) => {
+  const { lang } = await params;
+  const locale = hasLocale(lang) ? lang : "en";
+  const portfolio = getPortfolioByLocale(locale);
+  const footer =
+    locale === "es"
+      ? "REACT · NEXT.JS · REACT NATIVE · PRODUCTO"
+      : "REACT · NEXT.JS · REACT NATIVE · PRODUCT";
+
   return new ImageResponse(
     <div
       style={{
@@ -46,7 +58,7 @@ export const OpenGraphImage = () => {
           position: "relative",
         }}
       >
-        SENIOR SOFTWARE ENGINEER · CONSULTANT
+        {portfolio.identity.role.toUpperCase()}
       </div>
       <div
         style={{
@@ -72,7 +84,7 @@ export const OpenGraphImage = () => {
           position: "relative",
         }}
       >
-        REACT · NEXT.JS · REACT NATIVE · PRODUCT DELIVERY
+        {footer}
       </div>
     </div>,
     size,

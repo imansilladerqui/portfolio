@@ -3,7 +3,6 @@ import { AboutSection } from "@/components/organisms/AboutSection";
 import { ContactSection } from "@/components/organisms/ContactSection";
 import { ExperienceSection } from "@/components/organisms/ExperienceSection";
 import { HeroSection } from "@/components/organisms/HeroSection";
-import { ResultsSection } from "@/components/organisms/ResultsSection";
 import { SiteNav } from "@/components/organisms/SiteNav";
 import { SkillsSection } from "@/components/organisms/SkillsSection";
 import type { Locale, Portfolio } from "@/types/portfolio";
@@ -40,7 +39,6 @@ export const PortfolioTemplate = ({
           heading={portfolio.skillsSection}
           skills={portfolio.skills}
         />
-        <ResultsSection results={portfolio.results} />
       </main>
       <ContactSection contact={portfolio.contact} />
     </div>

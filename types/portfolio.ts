@@ -53,11 +53,6 @@ export interface Portfolio {
   experience: Experience[];
   skillsSection: SectionHeading;
   skills: Skill[];
-  results: {
-    sectionNumber: string;
-    title: string;
-    items: string[];
-  };
   contact: {
     sectionNumber: string;
     title: string;

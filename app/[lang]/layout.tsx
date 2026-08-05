@@ -1,15 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import { JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { getPortfolioByLocale, hasLocale, locales } from "@/lib/i18n";
 import "../globals.css";
-
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-  display: "swap",
-});
 
 const spaceGrotesk = Space_Grotesk({
   variable: "--font-space-grotesk",
@@ -104,7 +98,7 @@ export const RootLayout = async ({
   return (
     <html
       lang={lang}
-      className={`${inter.variable} ${spaceGrotesk.variable} ${jetBrainsMono.variable} antialiased`}
+      className={`${spaceGrotesk.variable} ${jetBrainsMono.variable} antialiased`}
     >
       <body>{children}</body>
     </html>

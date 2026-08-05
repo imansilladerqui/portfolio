@@ -32,7 +32,7 @@
   --color-brand-magenta: var(--brand-magenta);
   --color-brand-cyan: var(--brand-cyan);
   --color-brand-purple: var(--brand-purple);
-  --font-sans: var(--font-inter);
+  --font-sans: var(--font-space-grotesk);
   --font-display: var(--font-space-grotesk);
   --font-mono: var(--font-jetbrains-mono);
 }
@@ -50,7 +50,7 @@ body {
   overflow-x: hidden;
   background: var(--background);
   color: var(--primary);
-  font-family: var(--font-inter), sans-serif;
+  font-family: var(--font-space-grotesk), sans-serif;
 }
 
 a {

@@ -5,12 +5,12 @@
 <h1 align="center">Ignacio Mansilla Derqui — Portfolio</h1>
 
 <p align="center">
-  Senior Software Engineer and consultant building thoughtful, scalable digital products.
+  Senior Software Engineer building thoughtful, scalable digital products.
 </p>
 
 ## 👋 About me
 
-I am a Senior Software Engineer and consultant who takes ownership beyond the code. I bring
+I am a Senior Software Engineer who takes ownership beyond the code. I bring
 together product thinking, strong frontend architecture, and pragmatic
 decision-making to turn complex requirements into experiences that are clear,
 reliable, and genuinely useful.
@@ -27,6 +27,6 @@ reliable, and genuinely useful.
 
 ## ✨ About this project
 
-This portfolio presents my professional experience, technical skills, career
-results, and contact information through a responsive interface with animated
-signal-map visuals.
+This portfolio presents my professional experience, technical skills, and
+contact information through a responsive interface with animated signal-map
+visuals.

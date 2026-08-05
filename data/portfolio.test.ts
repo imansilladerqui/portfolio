@@ -30,10 +30,12 @@ describe("localized portfolio content", () => {
       const portfolio = getPortfolioByLocale(locale);
       const serialized = JSON.stringify(portfolio);
 
-      expect(portfolio.navigation.map(({ href }) => href)).toContain(
-        "#results",
-      );
-      expect(portfolio.results.items).toHaveLength(5);
+      expect(portfolio.navigation.map(({ href }) => href)).toEqual([
+        "#about",
+        "#experience",
+        "#skills",
+        "#contact",
+      ]);
       expect(portfolio.contact.links).toHaveLength(3);
       expect(serialized).not.toMatch(/\+34|651016219|IMD\.pdf/);
     },

@@ -19,27 +19,12 @@ export const Home = async ({
         "@id": "https://www.ignaciomansilladerqui.com/#person",
         name: portfolio.identity.name,
         url: `https://www.ignaciomansilladerqui.com/${lang}`,
-        jobTitle: "Senior Software Engineer",
+        jobTitle: portfolio.identity.role,
         sameAs: [
           "https://github.com/imansilladerqui",
           "https://linkedin.com/in/imansilladerqui",
         ],
         knowsAbout: portfolio.hero.technologies,
-      },
-      {
-        "@type": "ProfessionalService",
-        "@id": "https://www.ignaciomansilladerqui.com/#service",
-        name: `${portfolio.identity.name} — Software Engineering Consulting`,
-        url: `https://www.ignaciomansilladerqui.com/${lang}#contact`,
-        provider: {
-          "@id": "https://www.ignaciomansilladerqui.com/#person",
-        },
-        serviceType: [
-          "Frontend engineering",
-          "React and Next.js consulting",
-          "React Native development",
-          "Frontend architecture",
-        ],
       },
     ],
   };

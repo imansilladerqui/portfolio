@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Ignacio Mansilla Derqui | Senior Software Engineer y Consultor",
+    "title": "Ignacio Mansilla Derqui | Senior Software Engineer",
     "description": "Senior Software Engineer especializado en productos web y mobile escalables."
   },
   "identity": {
@@ -21,11 +21,10 @@
     { "label": "SOBRE MÍ", "href": "#about" },
     { "label": "EXPERIENCIA", "href": "#experience" },
     { "label": "STACK", "href": "#skills" },
-    { "label": "RESULTADOS", "href": "#results" },
     { "label": "CONTACTO", "href": "#contact" }
   ],
   "hero": {
-    "domains": "web3 → healthtech → broadcast → startups",
+    "domains": "web3 → salud digital → entretenimiento → startups",
     "description": "Convierto flujos complejos en productos web y mobile escalables, desde MVPs hasta plataformas usadas por millones.",
     "technologies": [
       "React",
@@ -169,19 +168,8 @@
       ]
     }
   ],
-  "results": {
-    "sectionNumber": "04",
-    "title": "Impacto destacado",
-    "items": [
-      "Lideré arquitectura frontend para productos Fan Token usados por millones.",
-      "Construí herramientas React para grandes volúmenes de datos médicos.",
-      "Entregué productos React Native para iOS y Android.",
-      "Llevé productos de startups desde discovery hasta producción.",
-      "Diseñé arquitecturas y APIs que redujeron dependencias entre equipos."
-    ]
-  },
   "contact": {
-    "sectionNumber": "05",
+    "sectionNumber": "04",
     "title": "Contacto",
     "headline": "Hagamos que tu producto avance.",
     "supportingText": "Si necesitás experiencia senior para definir, construir o escalar un producto web o mobile, hablemos.",
