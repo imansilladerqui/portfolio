@@ -6,6 +6,10 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "404 | Ignacio Mansilla Derqui",
   description: "The requested page does not exist.",
+  robots: {
+    index: false,
+    follow: false,
+  },
 };
 
 export const GlobalNotFound = () => (

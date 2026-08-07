@@ -1,18 +1,17 @@
 import type { MetadataRoute } from "next";
-
-const baseUrl = "https://www.ignaciomansilladerqui.com";
+import { SITE_URL } from "@/lib/seo";
 
 export const sitemap = (): MetadataRoute.Sitemap => {
   const languages = {
-    en: `${baseUrl}/en`,
-    es: `${baseUrl}/es`,
+    en: `${SITE_URL}/en`,
+    es: `${SITE_URL}/es`,
+    "x-default": `${SITE_URL}/en`,
   };
 
   return (["en", "es"] as const).map((locale) => ({
-    url: `${baseUrl}/${locale}`,
-    lastModified: new Date(),
+    url: `${SITE_URL}/${locale}`,
     changeFrequency: "monthly",
-    priority: locale === "en" ? 1 : 0.9,
+    priority: 1,
     alternates: { languages },
   }));
 };

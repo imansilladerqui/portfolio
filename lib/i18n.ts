@@ -29,6 +29,8 @@ const assertPortfolio = (value: unknown, locale: Locale): Portfolio => {
 
   if (
     !portfolio.meta?.title ||
+    !portfolio.meta.description ||
+    !portfolio.meta.socialImageAlt ||
     !portfolio.identity?.name ||
     !Array.isArray(portfolio.navigation) ||
     !portfolio.hero?.primaryCta ||

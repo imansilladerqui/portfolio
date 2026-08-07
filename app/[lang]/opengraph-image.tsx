@@ -1,12 +1,29 @@
 import { ImageResponse } from "next/og";
 import { getPortfolioByLocale, hasLocale } from "@/lib/i18n";
 
-export const alt = "Ignacio Mansilla Derqui — Senior Software Engineer";
-export const size = {
+const size = {
   width: 1200,
   height: 630,
 };
-export const contentType = "image/png";
+const contentType = "image/png";
+
+export const generateImageMetadata = ({
+  params,
+}: {
+  params: { lang: string };
+}) => {
+  const locale = hasLocale(params.lang) ? params.lang : "en";
+  const portfolio = getPortfolioByLocale(locale);
+
+  return [
+    {
+      id: "default",
+      alt: portfolio.meta.socialImageAlt,
+      size,
+      contentType,
+    },
+  ];
+};
 
 export const OpenGraphImage = async ({
   params,

@@ -37,7 +37,21 @@ describe("localized portfolio content", () => {
         "#contact",
       ]);
       expect(portfolio.contact.links).toHaveLength(3);
+      expect(portfolio.meta.title).toContain(portfolio.identity.name);
+      expect(portfolio.meta.title.length).toBeLessThanOrEqual(60);
+      expect(portfolio.meta.description.length).toBeGreaterThanOrEqual(120);
+      expect(portfolio.meta.description.length).toBeLessThanOrEqual(160);
+      expect(portfolio.meta.description).toContain("React");
+      expect(portfolio.meta.socialImageAlt).toContain(portfolio.identity.name);
       expect(serialized).not.toMatch(/\+34|651016219|IMD\.pdf/);
     },
   );
+
+  it("uses distinct search copy for each locale", () => {
+    expect(portfolioEn.meta.title).not.toBe(portfolioEs.meta.title);
+    expect(portfolioEn.meta.description).not.toBe(portfolioEs.meta.description);
+    expect(portfolioEn.meta.socialImageAlt).not.toBe(
+      portfolioEs.meta.socialImageAlt,
+    );
+  });
 });

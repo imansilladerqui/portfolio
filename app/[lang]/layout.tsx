@@ -3,6 +3,7 @@ import { JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { getPortfolioByLocale, hasLocale, locales } from "@/lib/i18n";
+import { SITE_URL } from "@/lib/seo";
 import "../globals.css";
 
 const spaceGrotesk = Space_Grotesk({
@@ -41,7 +42,7 @@ export const generateMetadata = async ({
   const canonical = `/${lang}`;
 
   return {
-    metadataBase: new URL("https://www.ignaciomansilladerqui.com"),
+    metadataBase: new URL(SITE_URL),
     title: portfolio.meta.title,
     description: portfolio.meta.description,
     authors: [{ name: portfolio.identity.name }],
@@ -67,20 +68,11 @@ export const generateMetadata = async ({
       siteName: portfolio.identity.name,
       locale: lang === "es" ? "es_ES" : "en_US",
       alternateLocale: lang === "es" ? ["en_US"] : ["es_ES"],
-      images: [
-        {
-          url: `/${lang}/opengraph-image`,
-          width: 1200,
-          height: 630,
-          alt: `${portfolio.identity.name} — ${portfolio.identity.role}`,
-        },
-      ],
     },
     twitter: {
       card: "summary_large_image",
       title: portfolio.meta.title,
       description: portfolio.meta.description,
-      images: [`/${lang}/opengraph-image`],
     },
   };
 };

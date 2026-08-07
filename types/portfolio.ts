@@ -14,6 +14,7 @@ export interface Portfolio {
   meta: {
     title: string;
     description: string;
+    socialImageAlt: string;
   };
   identity: {
     initials: string;
