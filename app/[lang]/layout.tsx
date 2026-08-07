@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
+import { Analytics } from "@vercel/analytics/next";
 import { getPortfolioByLocale, hasLocale, locales } from "@/lib/i18n";
 import { SITE_URL } from "@/lib/seo";
 import "../globals.css";
@@ -92,7 +93,10 @@ export const RootLayout = async ({
       lang={lang}
       className={`${spaceGrotesk.variable} ${jetBrainsMono.variable} antialiased`}
     >
-      <body>{children}</body>
+      <body>
+        {children}
+        <Analytics />
+      </body>
     </html>
   );
 };
