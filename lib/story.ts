@@ -1,0 +1,369 @@
+/**
+ * Pure maths for the building story: where Bolita, the elevator,
+ * the camera and the sky are for a given scroll progress p (0 → 1).
+ *
+ * The timeline is derived from the text steps (STEPS), so each card and the
+ * scene it describes always line up. Kept free of the DOM for unit tests.
+ */
+import {
+  GROUND,
+  ROOF,
+  SHAFT_X,
+  feetY,
+  floorY,
+} from "@/components/atoms/BuildingScene";
+import { chapterIds, type ChapterId } from "@/types/portfolio";
+
+export const CHARACTER_SCALE = 1.25;
+
+export type StepId = "intro" | ChapterId | "sigilo" | "stack" | "contact";
+
+/** Text steps, top to bottom, with their height in viewport heights. */
+export const STEPS: ReadonlyArray<{ id: StepId; vh: number }> = [
+  { id: "intro", vh: 110 },
+  ...chapterIds.map((id) => ({ id, vh: 170 })),
+  { id: "sigilo", vh: 130 },
+  { id: "stack", vh: 150 },
+  { id: "contact", vh: 140 },
+];
+
+export const TOTAL_VH = STEPS.reduce((sum, step) => sum + step.vh, 0);
+/** The sticky stage is one viewport tall, so scrolling spans TOTAL_VH - 100. */
+const RANGE_VH = TOTAL_VH - 100;
+
+export interface StepWindow {
+  /** Progress when the step's card is centred on screen. */
+  center: number;
+  /** Bolita reaches his spot … */
+  arrive: number;
+  /** … and leaves it. */
+  leave: number;
+}
+
+export const stepWindow = (id: StepId): StepWindow => {
+  let start = 0;
+  for (const step of STEPS) {
+    if (step.id === id) {
+      const span = step.vh / RANGE_VH;
+      const center = (start + step.vh / 2 - 50) / RANGE_VH;
+      return {
+        center,
+        arrive: center - span * 0.3,
+        leave: center + span * 0.2,
+      };
+    }
+    start += step.vh;
+  }
+  throw new Error(`Unknown step ${id}`);
+};
+
+/** The step whose card is closest to the centre of the screen. */
+export const currentStep = (p: number): StepId => {
+  let best: StepId = STEPS[0].id;
+  let distance = Infinity;
+  for (const { id } of STEPS) {
+    const d = Math.abs(stepWindow(id).center - p);
+    if (d < distance) {
+      distance = d;
+      best = id;
+    }
+  }
+  return best;
+};
+
+/** Where Bolita stops on each floor (x), ground floor first. */
+export const STOP_X = [300, 470, 360, 420, 330, 380] as const;
+const ROOF_X = 792;
+/** Roof spots for the stack card (by the water tank) and the contact card. */
+export const ROOF_STACK_X = 300;
+export const ROOF_CONTACT_X = 560;
+export const START_X = 930;
+/** On the street he stands on the pavement, below the building's floor. */
+export const STREET_Y = GROUND + 12;
+const YR = ROOF - 14;
+
+type Frame = readonly [number, number, number];
+
+export type MilestoneId = ChapterId | "roof";
+
+const buildTimeline = () => {
+  const path: Frame[] = [];
+  const cabin: Array<readonly [number, number]> = [[0, floorY(0)]];
+  const milestones: Array<{ id: MilestoneId; at: number }> = [];
+  const rides: Array<{ board: number; land: number }> = [];
+
+  const intro = stepWindow("intro");
+  path.push([0, START_X, STREET_Y], [intro.leave, START_X, STREET_Y]);
+
+  const ride = (toFeet: number, toFloor: number, arrive: number, x: number) => {
+    const [prev, , prevFeet] = path[path.length - 1];
+    const gap = arrive - prev;
+    const reach = prev + gap * 0.35;
+    const up = prev + gap * 0.68;
+    path.push(
+      [reach, SHAFT_X, prevFeet],
+      [up, SHAFT_X, toFeet],
+      [arrive, x, toFeet],
+    );
+    cabin.push([reach, prevFeet + 14], [up, toFloor]);
+    rides.push({ board: reach, land: up });
+  };
+
+  chapterIds.forEach((id, floor) => {
+    const { arrive, leave } = stepWindow(id);
+    const x = STOP_X[floor];
+    if (floor === 0) path.push([arrive, x, feetY(0)]);
+    else ride(feetY(floor), floorY(floor), arrive, x);
+    path.push([leave, x, feetY(floor)]);
+    milestones.push({ id, at: arrive });
+  });
+
+  const roof = stepWindow("sigilo");
+  ride(YR, ROOF, roof.arrive, ROOF_X);
+  // One move per roof card: he looks out by the elevator (SigiloIA), walks
+  // to the water tank (stack), then to the sign, where he waves (contact).
+  path.push([roof.leave, ROOF_X, YR]);
+  const stack = stepWindow("stack");
+  path.push([stack.arrive, ROOF_STACK_X, YR], [stack.leave, ROOF_STACK_X, YR]);
+  const contact = stepWindow("contact");
+  path.push([contact.arrive, ROOF_CONTACT_X, YR], [1, ROOF_CONTACT_X, YR]);
+  cabin.push([1, ROOF]);
+  milestones.push({ id: "roof", at: roof.arrive });
+
+  return { path, cabin, milestones, rides };
+};
+
+const TIMELINE = buildTimeline();
+/** [progress, x, feet y]. Bolita walks between them; the elevator lifts him. */
+export const PATH: readonly Frame[] = TIMELINE.path;
+/** [progress, cabin floor y]. */
+export const CABIN: ReadonlyArray<readonly [number, number]> = TIMELINE.cabin;
+export const MILESTONES: ReadonlyArray<{ id: MilestoneId; at: number }> =
+  TIMELINE.milestones;
+
+/**
+ * Each elevator ride: Bolita steps in at `board` and the cabin reaches the
+ * next floor at `land` (scrolling back, he boards at `land`).
+ */
+export const RIDES: ReadonlyArray<{ board: number; land: number }> =
+  TIMELINE.rides;
+
+/**
+ * The elevator waits for the duck: while he is not in the cabin, progress
+ * may not cross into a ride, in either direction. Returns `next`, or the
+ * door it stops at.
+ */
+export const holdForBoarding = (
+  prev: number,
+  next: number,
+  aboard: boolean,
+) => {
+  if (aboard || prev < 0) return next;
+  for (const { board, land } of RIDES) {
+    if (prev <= board && next > board) return board;
+    if (prev >= land && next < land) return land;
+  }
+  return next;
+};
+
+export const clamp = (value: number, min = 0, max = 1) =>
+  Math.min(max, Math.max(min, value));
+
+export const easeInOut = (t: number) =>
+  t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2;
+
+const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+
+/** Interpolates keyframes [p, ...values] with ease-in-out per segment. */
+const sample = (
+  frames: ReadonlyArray<readonly number[]>,
+  p: number,
+): { values: number[]; moving: boolean } => {
+  const t = clamp(p);
+  for (let i = 1; i < frames.length; i++) {
+    const [p1, ...b] = frames[i];
+    if (t <= p1) {
+      const [p0, ...a] = frames[i - 1];
+      const k = p1 === p0 ? 1 : easeInOut((t - p0) / (p1 - p0));
+      const moving = a.some((v, j) => v !== b[j]) && t > p0 && t < p1;
+      return { values: a.map((v, j) => lerp(v, b[j], k)), moving };
+    }
+  }
+  const [, ...last] = frames[frames.length - 1];
+  return { values: [...last], moving: false };
+};
+
+export interface CharacterState {
+  x: number;
+  y: number;
+  /** True while he walks (legs swing). Riding the elevator is not walking. */
+  walking: boolean;
+  /** He waves on the pavement at the start and by the sign at the end. */
+  waving: boolean;
+  /** Finger to his lips while the SigiloIA (secret) card is up. */
+  hushing: boolean;
+}
+
+export const characterAt = (p: number): CharacterState => {
+  const { values, moving } = sample(PATH, p);
+  const [x, y] = values;
+  const riding = moving && Math.abs(x - SHAFT_X) < 0.5;
+  return {
+    x,
+    y,
+    walking: moving && !riding,
+    waving: clamp(p) <= PATH[1][0] || clamp(p) >= stepWindow("contact").arrive,
+    hushing:
+      clamp(p) >= stepWindow("sigilo").arrive &&
+      clamp(p) < stepWindow("sigilo").leave,
+  };
+};
+
+export const cabinAt = (p: number) => sample(CABIN, p).values[0];
+
+/** Leg angle in degrees for a walking character at position x. */
+export const legAngle = (x: number, walking: boolean) =>
+  walking ? Math.sin(x * 0.09) * 26 : 0;
+
+export const milestonesReached = (p: number): MilestoneId[] =>
+  MILESTONES.filter((m) => clamp(p) >= m.at).map((m) => m.id);
+
+/** Sky: morning in Buenos Aires, evening by the cinema, night on the roof. */
+export const SKY: ReadonlyArray<readonly [number, string, string]> = [
+  [0, "#a9dcf5", "#fff1e2"],
+  [0.3, "#8fcbee", "#fde6cf"],
+  [0.55, "#f4a582", "#ffd9b8"],
+  [0.75, "#6a5f9a", "#f0a98f"],
+  [1, "#27345f", "#b57c8e"],
+];
+
+const hexToRgb = (hex: string) =>
+  [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+
+const mixHex = (a: string, b: string, t: number) =>
+  `#${hexToRgb(a)
+    .map((v, i) =>
+      Math.round(lerp(v, hexToRgb(b)[i], t))
+        .toString(16)
+        .padStart(2, "0"),
+    )
+    .join("")}`;
+
+export const skyAt = (p: number): [string, string] => {
+  const t = clamp(p);
+  for (let i = 1; i < SKY.length; i++) {
+    const [p1, top1, bottom1] = SKY[i];
+    if (t <= p1) {
+      const [p0, top0, bottom0] = SKY[i - 1];
+      const k = (t - p0) / (p1 - p0);
+      return [mixHex(top0, top1, k), mixHex(bottom0, bottom1, k)];
+    }
+  }
+  const [, top, bottom] = SKY[SKY.length - 1];
+  return [top, bottom];
+};
+
+export const DESKTOP_MIN_WIDTH = 900;
+
+/**
+ * Visible world window. On desktop the building sits on the right and the
+ * text card on the left. On phones the card covers the bottom half, so the
+ * camera is narrower, follows Bolita sideways and keeps him near the top.
+ */
+export const viewBoxFor = (
+  width: number,
+  height: number,
+  focusY: number,
+  focusX = SHAFT_X / 2,
+) => {
+  const desktop = width >= DESKTOP_MIN_WIDTH;
+  const w = desktop ? 1600 : 560;
+  const x = desktop ? -600 : clamp(focusX - w / 2, 40, 1060 - w);
+  const h = (w * height) / Math.max(width, 1);
+  const anchor = desktop ? 0.62 : 0.34;
+  const minY = ROOF - 260;
+  // On phones the card covers the bottom, so the street may scroll under it.
+  const maxY = GROUND + (desktop ? 160 : h * 0.6) - h;
+  const y = clamp(focusY - h * anchor, minY, Math.max(minY, maxY));
+  return { x, y, w, h };
+};
+
+/** Scroll progress of a section whose top is `top` px from the viewport top. */
+export const progressFor = (
+  top: number,
+  sectionHeight: number,
+  viewport: number,
+) => {
+  const range = sectionHeight - viewport;
+  return range <= 0 ? 0 : clamp(-top / range);
+};
+
+/** Scroll offset (px from the section top) that centres a step's card. */
+export const scrollOffsetFor = (
+  id: StepId,
+  sectionHeight: number,
+  viewport: number,
+) => Math.max(0, stepWindow(id).center) * Math.max(0, sectionHeight - viewport);
+
+/** Band, in px, over which a card fades as it nears the menu. */
+export const CARD_FADE = 220;
+/** Gap kept between a card and the menu or the bottom of the screen. */
+const CARD_GAP = 12;
+
+/**
+ * Opacity and motion of a text card from where it is on screen. It rises in
+ * as its bottom edge enters and fades out before its top touches the menu.
+ * For tall cards the fade band shrinks, so every card is fully visible at
+ * some point of the scroll.
+ */
+export const cardVisibility = (
+  top: number,
+  height: number,
+  viewport: number,
+  navBottom: number,
+) => {
+  const bottom = top + height;
+  const enterBand = Math.min(viewport * 0.3, 220);
+  const enter = clamp((viewport - CARD_GAP + enterBand - bottom) / enterBand);
+  const room = viewport - CARD_GAP - (navBottom + CARD_GAP) - height;
+  const band = clamp(room, 24, CARD_FADE);
+  const leave = clamp((top - navBottom - CARD_GAP) / band);
+  const opacity = Math.min(enter, leave);
+  const eased = easeInOut(enter);
+  return {
+    opacity,
+    shift: (1 - eased) * 36 - (1 - leave) * 18,
+    scale: 0.96 + 0.04 * eased,
+  };
+};
+
+/**
+ * Fastest the story may advance per frame, in viewport heights. Whatever
+ * moves the page (keyboard, scrollbar, a hard flick), the elevator and
+ * Bolita follow at most this fast. Menu jumps pass `Infinity`.
+ */
+export const STORY_MAX_FRAME = 0.009;
+
+/**
+ * One frame of the story easing towards the scroll position, speed-capped.
+ * `frames` is the elapsed time in 60 fps frames, so the pace is the same on
+ * 60 Hz and 120 Hz screens, and when the browser throttles frames.
+ */
+export const followProgress = (
+  current: number,
+  target: number,
+  maxStep: number,
+  frames = 1,
+) => {
+  if (current < 0) return target;
+  const diff = target - current;
+  if (Math.abs(diff) < 0.0005) return target;
+  const ease = 1 - (1 - 0.14) ** frames;
+  return current + clamp(diff * ease, -maxStep * frames, maxStep * frames);
+};
+
+/** Progress per frame allowed for a section of this height. */
+export const maxProgressStep = (sectionHeight: number, viewport: number) => {
+  const range = sectionHeight - viewport;
+  return range <= 0 ? 1 : (STORY_MAX_FRAME * viewport) / range;
+};

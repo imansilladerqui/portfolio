@@ -1,14 +1,15 @@
-export const signalPatterns = [
-  "network",
-  "hub",
-  "orbit",
-  "cluster",
-  "journey",
+export type ContactType = "email" | "github" | "linkedin";
+
+export const chapterIds = [
+  "idb",
+  "warner",
+  "paisanos",
+  "qmenta",
+  "socios",
+  "leboncoin",
 ] as const;
 
-export type SignalPattern = (typeof signalPatterns)[number];
-export type Locale = "en" | "es";
-export type ContactType = "email" | "github" | "linkedin";
+export type ChapterId = (typeof chapterIds)[number];
 
 export interface Portfolio {
   meta: {
@@ -17,77 +18,65 @@ export interface Portfolio {
     socialImageAlt: string;
   };
   identity: {
-    initials: string;
     name: string;
-    nameLines: string[];
-    highlightedName: string;
     role: string;
   };
   a11y: {
-    mainNavigation: string;
-    backToTop: string;
     skipToContent: string;
-    menu: string;
-    languageSwitcher: string;
+    navigation: string;
+    backToTop: string;
+    externalLink: string;
   };
-  navigation: Array<{
-    label: string;
-    href: string;
-  }>;
-  hero: {
-    domains: string;
-    description: string;
-    technologies: string[];
-    primaryCta: string;
-    secondaryCta: string;
-  };
-  about: {
-    sectionNumber: string;
-    title: string;
-    paragraphs: string[];
-    stats: Array<{
-      value: string;
-      label: string;
-    }>;
-  };
-  experienceSection: SectionHeading;
-  experience: Experience[];
-  skillsSection: SectionHeading;
-  skills: Skill[];
-  contact: {
-    sectionNumber: string;
-    title: string;
-    headline: string;
-    supportingText: string;
-    footerNote: string;
-    externalLinkLabel: string;
-    links: ContactLink[];
-  };
+  /** Used for SEO structured data. */
+  technologies: string[];
+  story: Story;
 }
 
-export interface SectionHeading {
-  sectionNumber: string;
-  title: string;
-}
-
-export interface Experience {
-  company: string;
-  role: string;
+export interface StoryChapter {
+  id: ChapterId;
+  floor: string;
   period: string;
-  tag: string;
-  signal: SignalPattern;
+  company: string;
+  place: string;
+  role: string;
   summary: string;
-  bullets: string[];
-}
-
-export interface Skill {
-  group: string;
-  signal: SignalPattern;
-  items: string[];
+  highlights: string[];
 }
 
 export interface ContactLink {
   type: ContactType;
   label: string;
   href: string;
+}
+
+export interface Story {
+  sceneLabel: string;
+  intro: {
+    text: string;
+    hint: string;
+    /** Label of the scroll cue on the first card. */
+    scrollCue: string;
+  };
+  chapters: StoryChapter[];
+  sideProject: {
+    title: string;
+    label: string;
+    text: string;
+    highlights: string[];
+  };
+  stack: {
+    title: string;
+    text: string;
+    groups: Array<{ name: string; items: string[] }>;
+  };
+  contact: {
+    title: string;
+    text: string;
+    links: ContactLink[];
+    footer: string;
+  };
+  nav: {
+    street: string;
+    roof: string;
+  };
 }

@@ -28,5 +28,5 @@ reliable, and genuinely useful.
 ## ✨ About this project
 
 This portfolio presents my professional experience, technical skills, and
-contact information through a responsive interface with animated signal-map
-visuals.
+contact information as a single scroll story: a cutaway building where each
+floor is a job, with Bolita riding the elevator from the street to the roof.

@@ -11,12 +11,6 @@ const iconProps = {
   viewBox: "0 0 24 24",
 } as const;
 
-export const ArrowDownIcon = (props: IconProps) => (
-  <svg {...iconProps} {...props}>
-    <path d="M12 5v14M19 12l-7 7-7-7" />
-  </svg>
-);
-
 export const MailIcon = (props: IconProps) => (
   <svg {...iconProps} {...props}>
     <rect width="20" height="16" x="2" y="4" rx="2" />

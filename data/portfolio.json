@@ -1,197 +1,220 @@
 {
   "meta": {
-    "title": "Ingeniero de Software Senior | Ignacio Mansilla Derqui",
-    "description": "Ingeniero de Software Senior especializado en React, Next.js y React Native para productos web y mobile escalables, desde MVPs hasta millones de usuarios.",
-    "socialImageAlt": "Ignacio Mansilla Derqui — Ingeniero de Software Senior"
+    "title": "Ignacio Mansilla Derqui | Senior Software Engineer",
+    "description": "Senior Software Engineer specializing in React, Next.js, and React Native for scalable web and mobile products, from MVPs to millions of users.",
+    "socialImageAlt": "Ignacio Mansilla Derqui — Senior Software Engineer"
   },
   "identity": {
-    "initials": "IMD",
     "name": "Ignacio Mansilla Derqui",
-    "nameLines": ["IGNACIO", "MANSILLA"],
-    "highlightedName": "DERQUI",
     "role": "Senior Software Engineer"
   },
   "a11y": {
-    "mainNavigation": "Navegación principal",
-    "backToTop": "Volver al inicio",
-    "skipToContent": "Saltar al contenido principal",
-    "menu": "Menú",
-    "languageSwitcher": "Idioma"
+    "skipToContent": "Skip to the story",
+    "navigation": "Floors",
+    "backToTop": "Back to the street",
+    "externalLink": "(opens in a new tab)"
   },
-  "navigation": [
-    { "label": "SOBRE MÍ", "href": "#about" },
-    { "label": "EXPERIENCIA", "href": "#experience" },
-    { "label": "STACK", "href": "#skills" },
-    { "label": "CONTACTO", "href": "#contact" }
+  "technologies": [
+    "React",
+    "Next.js",
+    "TypeScript",
+    "React Native",
+    "Node.js",
+    "NestJS",
+    "PHP",
+    "Symfony",
+    "PostgreSQL",
+    "AWS"
   ],
-  "hero": {
-    "domains": "web3 → salud digital → entretenimiento → startups",
-    "description": "Convierto flujos complejos en productos web y mobile escalables, desde MVPs hasta plataformas usadas por millones.",
-    "technologies": [
-      "React",
-      "React Native",
-      "Node",
-      "PHP",
-      "Python",
-      "TypeScript"
-    ],
-    "primaryCta": "Hablemos de tu proyecto",
-    "secondaryCta": "Ver mi experiencia"
-  },
-  "about": {
-    "sectionNumber": "01",
-    "title": "Sobre mí",
-    "paragraphs": [
-      "Construyo productos digitales complejos sin convertirlos en sistemas difíciles de mantener.",
-      "Durante más de ocho años trabajé en Web3, salud, entretenimiento y startups, liderando soluciones web y mobile desde la definición hasta producción.",
-      "Combino criterio de producto y profundidad técnica para ayudar a los equipos a decidir mejor, entregar más rápido y escalar con confianza."
-    ],
-    "stats": [
-      { "value": "8+", "label": "años de experiencia" },
+  "story": {
+    "sceneLabel": "Illustration: a cutaway building where each floor is a stage of Ignacio's career. IMD, the guide character, rides the elevator up one floor per job.",
+    "intro": {
+      "text": "Product-minded engineer with 10 years building web and mobile products, from startup MVPs to platforms with millions of users. Today I work on the Leboncoin homepage.",
+      "hint": "Ride the elevator up, one floor per job.",
+      "scrollCue": "Scroll"
+    },
+    "chapters": [
       {
-        "value": "4",
-        "label": "dominios distintos: Web3, salud, media, fintech"
+        "id": "idb",
+        "floor": "Ground floor",
+        "period": "2016 – 2018",
+        "company": "IDB · Inter-American Development Bank",
+        "place": "Buenos Aires",
+        "role": "Junior Frontend Engineer",
+        "summary": "Maintained and improved INTAL's web products, including Conexión INTAL, the INTAL homepage and its newsletters.",
+        "highlights": [
+          "Long-term support and optimization for internal and external platforms."
+        ]
       },
       {
-        "value": "3M+",
-        "label": "usuarios alcanzados en producción"
+        "id": "warner",
+        "floor": "Floor 1",
+        "period": "2018 – 2019",
+        "company": "Warner Bros.",
+        "place": "WBTVD.com",
+        "role": "Software Engineer",
+        "summary": "Worked across the whole WBTVD.com web app, where broadcasters and streaming services worldwide browse the Warner Bros. TV catalog and watch screeners to license content.",
+        "highlights": [
+          "Built customer-facing features with React, Redux and JavaScript, from implementation through release.",
+          "Improved application performance and kept a consistent experience across the platform."
+        ]
+      },
+      {
+        "id": "paisanos",
+        "floor": "Floor 2",
+        "period": "2019 – 2020",
+        "company": "Paisanos.io",
+        "place": "Product studio for startups",
+        "role": "Software Engineer",
+        "summary": "Worked directly with founders to define and ship 5 MVPs in fintech, healthcare, education and media, designing and building their backends in Node.js, NestJS, PHP and Python.",
+        "highlights": [
+          "Owned the full lifecycle of each product: technical design, implementation, deployment and client support."
+        ]
+      },
+      {
+        "id": "qmenta",
+        "floor": "Floor 3",
+        "period": "2020 – 2023",
+        "company": "Qmenta",
+        "place": "Medical imaging for clinical trials and neuroscience",
+        "role": "Senior Software Engineer",
+        "summary": "Turned complex medical imaging workflows into clear interfaces, working directly with researchers, designers and backend engineers.",
+        "highlights": [
+          "Led frontend development of the platform, used by researchers and clinicians at institutions including Cleveland Clinic.",
+          "Built React applications to visualize and interact with large imaging datasets while staying responsive."
+        ]
+      },
+      {
+        "id": "socios",
+        "floor": "Floor 4",
+        "period": "2023 – 2026",
+        "company": "Socios.com (Chiliz)",
+        "place": "Fan Tokens · nearly 2.5M users, 70+ sports brands",
+        "role": "Senior Software Engineer",
+        "summary": "Worked on Rewards and Fan Tokens from discovery to production, with Product and Design, across the frontend and the PHP (Symfony) REST APIs behind them.",
+        "highlights": [
+          "Built web and mobile features in React and React Native.",
+          "Took part in the migration from Vue/NativeScript to React/React Native across web, iOS and Android.",
+          "Mentored engineers and helped define frontend best practices."
+        ]
+      },
+      {
+        "id": "leboncoin",
+        "floor": "Floor 5",
+        "period": "2026 – present",
+        "company": "Leboncoin",
+        "place": "France's largest classifieds site · 30M+ monthly unique visitors",
+        "role": "Senior Software Engineer",
+        "summary": "Work on the web homepage, focused on how users discover content across product verticals and on personalization.",
+        "highlights": [
+          "Worked on organizing the homepage by product vertical and on the event tracking behind its recommendations.",
+          "Contributed to improving homepage performance (Core Web Vitals) and accessibility.",
+          "Work with an AI-assisted workflow across coding, planning, testing and code review."
+        ]
       }
-    ]
-  },
-  "experienceSection": {
-    "sectionNumber": "02",
-    "title": "Experiencia"
-  },
-  "experience": [
-    {
-      "company": "Socios.com / Chiliz / Fantokens.com",
-      "role": "Senior Frontend Engineer",
-      "period": "2023 — Presente",
-      "tag": "WEB3 · MILLONES DE USUARIOS",
-      "signal": "network",
-      "summary": "Plataforma Fan Tokens: un producto Web3 usado por clubes deportivos y millones de aficionados en todo el mundo.",
-      "bullets": [
-        "Lideré arquitectura frontend y entregas estratégicas con Producto, Diseño y Backend.",
-        "Definí decisiones sobre escalabilidad, mantenibilidad y experiencia de desarrollo.",
-        "Construí funcionalidades React Native para iOS y Android.",
-        "Diseñé APIs y servicios PHP que redujeron dependencias entre equipos.",
-        "Mejoré el rendimiento mediante nuevas estrategias de renderizado y arquitectura.",
-        "Hice mentoría mediante code reviews y discusiones técnicas."
+    ],
+    "sideProject": {
+      "title": "SigiloIA",
+      "label": "Side project · Chrome extension",
+      "text": "A privacy layer for AI assistants, aimed at law firms: it replaces personal data with visible placeholders like [PERSONA_1] or [DNI_1] before a query is sent to ChatGPT, Claude or Gemini.",
+      "highlights": [
+        "Detection runs on a local model, so sensitive data never leaves the browser.",
+        "Published on the Chrome Web Store."
       ]
     },
-    {
-      "company": "Qmenta",
-      "role": "Senior Frontend Engineer",
-      "period": "2020 — 2023",
-      "tag": "HEALTHTECH · IMAGEN MÉDICA",
-      "signal": "hub",
-      "summary": "Plataforma SaaS de imagen médica usada por investigadores y clínicos en ensayos clínicos e investigación en neurociencia.",
-      "bullets": [
-        "Lideré el frontend para ensayos clínicos e investigación en neurociencia.",
-        "Construí herramientas React fluidas para grandes volúmenes de datos médicos.",
-        "Simplifiqué flujos médicos junto a investigadores, Diseño y Backend.",
-        "Reduje deuda técnica mediante mejoras de arquitectura."
+    "stack": {
+      "title": "What's in the backpack",
+      "text": "Six floors, six companies, and the tools behind me.",
+      "groups": [
+        {
+          "name": "Frontend",
+          "items": [
+            "React",
+            "Next.js",
+            "TypeScript",
+            "SSR",
+            "React Query",
+            "Redux",
+            "Zustand",
+            "D3.js",
+            "Tailwind CSS",
+            "Storybook",
+            "Design Systems",
+            "Core Web Vitals",
+            "Accessibility"
+          ]
+        },
+        {
+          "name": "Mobile",
+          "items": ["React Native (iOS & Android)", "NativeScript"]
+        },
+        {
+          "name": "Backend",
+          "items": [
+            "Node.js",
+            "NestJS",
+            "PHP (Symfony, Laravel)",
+            "Python",
+            "FastAPI",
+            "REST APIs"
+          ]
+        },
+        {
+          "name": "Data & cloud",
+          "items": [
+            "PostgreSQL",
+            "MySQL",
+            "Redis",
+            "MongoDB",
+            "AWS",
+            "Google Cloud",
+            "Docker",
+            "CI/CD"
+          ]
+        },
+        {
+          "name": "Product & quality",
+          "items": [
+            "Product discovery",
+            "MVPs with founders",
+            "Jest",
+            "Testing Library",
+            "Playwright",
+            "Sentry",
+            "Mentoring"
+          ]
+        },
+        {
+          "name": "AI",
+          "items": ["AI-assisted development (Claude, Cursor, local models)"]
+        }
       ]
     },
-    {
-      "company": "Paisanos.io",
-      "role": "Senior Software Engineer",
-      "period": "2019 — 2020",
-      "tag": "STARTUPS · FINTECH / HEALTHTECH / EDTECH",
-      "signal": "cluster",
-      "summary": "Productos digitales desde el MVP hasta producción para startups de fintech, salud, educación y media.",
-      "bullets": [
-        "Definí y entregué MVPs junto a founders y product owners.",
-        "Construí MVPs con React Native para iOS y Android.",
-        "Lideré diseño, implementación, despliegue y soporte."
-      ]
+    "contact": {
+      "title": "Let's move your product forward",
+      "text": "If you need senior expertise to define, build or scale a web or mobile product, let's talk.",
+      "links": [
+        {
+          "type": "email",
+          "label": "imansilladerqui@hotmail.com",
+          "href": "mailto:imansilladerqui@hotmail.com"
+        },
+        {
+          "type": "github",
+          "label": "/imansilladerqui",
+          "href": "https://github.com/imansilladerqui"
+        },
+        {
+          "type": "linkedin",
+          "label": "/imansilladerqui",
+          "href": "https://linkedin.com/in/imansilladerqui"
+        }
+      ],
+      "footer": "Made with care by Ignacio Mansilla Derqui."
     },
-    {
-      "company": "Warner Bros TV",
-      "role": "Frontend Engineer",
-      "period": "2018 — 2019",
-      "tag": "ENTERTAINMENT · ESCALA GLOBAL",
-      "signal": "orbit",
-      "summary": "Experiencias digitales para millones de usuarios de entretenimiento en todo el mundo.",
-      "bullets": [
-        "Construí experiencias cuidadas para productos digitales globales.",
-        "Entregué funcionalidades con Ingeniería, Diseño y Producto.",
-        "Lideré iniciativas frontend desde implementación hasta release.",
-        "Mejoré prácticas de ingeniería y arquitectura."
-      ]
+    "nav": {
+      "street": "Street",
+      "roof": "Roof"
     }
-  ],
-  "skillsSection": {
-    "sectionNumber": "03",
-    "title": "Stack"
-  },
-  "skills": [
-    {
-      "group": "FRONTEND",
-      "signal": "orbit",
-      "items": [
-        "React",
-        "React Native",
-        "Next.js",
-        "TypeScript",
-        "React Query",
-        "Redux",
-        "Jest",
-        "Testing Library",
-        "Accessibility"
-      ]
-    },
-    {
-      "group": "ENGINEERING",
-      "signal": "hub",
-      "items": [
-        "Design Systems",
-        "REST APIs",
-        "SSR",
-        "CI/CD",
-        "Code Reviews",
-        "Agile",
-        "Product Discovery",
-        "Mentoring"
-      ]
-    },
-    {
-      "group": "BACKEND",
-      "signal": "network",
-      "items": [
-        "Node.js",
-        "Nest",
-        "PHP",
-        "Laravel",
-        "Symfony",
-        "Python",
-        "Unit Testing"
-      ]
-    }
-  ],
-  "contact": {
-    "sectionNumber": "04",
-    "title": "Contacto",
-    "headline": "Hagamos que tu producto avance.",
-    "supportingText": "Si necesitás experiencia senior para definir, construir o escalar un producto web o mobile, hablemos.",
-    "footerNote": "Hecho con cariño por Ignacio Mansilla Derqui.",
-    "externalLinkLabel": "(se abre en una pestaña nueva)",
-    "links": [
-      {
-        "type": "email",
-        "label": "imansilladerqui@hotmail.com",
-        "href": "mailto:imansilladerqui@hotmail.com"
-      },
-      {
-        "type": "github",
-        "label": "/imansilladerqui",
-        "href": "https://github.com/imansilladerqui"
-      },
-      {
-        "type": "linkedin",
-        "label": "/imansilladerqui",
-        "href": "https://linkedin.com/in/imansilladerqui"
-      }
-    ]
   }
 }

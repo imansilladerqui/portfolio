@@ -94,3 +94,13 @@ jobs:
 
       - name: Deploy production artifacts
         run: pnpm exec vercel deploy --prebuilt --prod --token="${{ secrets.VERCEL_TOKEN }}"
+
+      # Tell Bing, Yandex, Seznam and Naver right away that the site changed
+      # (IndexNow). The key file is public/d35ab4e7820aa96cb8e47f9998f74d2a.txt.
+      - name: Notify search engines (IndexNow)
+        continue-on-error: true
+        run: |
+          curl -sS -X POST "https://api.indexnow.org/indexnow" \
+            -H "Content-Type: application/json; charset=utf-8" \
+            --data '{"host":"www.ignaciomansilladerqui.com","key":"d35ab4e7820aa96cb8e47f9998f74d2a","keyLocation":"https://www.ignaciomansilladerqui.com/d35ab4e7820aa96cb8e47f9998f74d2a.txt","urlList":["https://www.ignaciomansilladerqui.com/","https://www.ignaciomansilladerqui.com/llms.txt","https://www.ignaciomansilladerqui.com/llms-full.txt"]}' \
+            -w "IndexNow: HTTP %{http_code}\n"

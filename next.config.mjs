@@ -1,9 +1,12 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   poweredByHeader: false,
-  experimental: {
-    globalNotFound: true,
-  },
+  // The site used to live at /en and /es; it is English only at / now.
+  redirects: async () => [
+    { source: "/en", destination: "/", permanent: true },
+    { source: "/es", destination: "/", permanent: true },
+    { source: "/:lang(en|es)/:path*", destination: "/", permanent: true },
+  ],
   headers: async () => [
     {
       source: "/:path*",
