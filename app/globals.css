@@ -116,26 +116,13 @@ button {
   }
 }
 
-/* Cards follow the scroll smoothly between frames. */
+/* Cards cross-fade with Bolita (BuildingStory sets their opacity each frame).
+   Before that runs, only the intro card is up. */
 [data-card] {
   will-change: opacity, transform;
 }
-
-/* Card stops for touch screens: the scroll tends to rest on each card. */
-.card-stop {
-  position: absolute;
-  left: 0;
-  width: 1px;
-  height: 1px;
-  pointer-events: none;
-  scroll-snap-align: end;
-  scroll-snap-stop: always;
-}
-
-@media (pointer: coarse) and (prefers-reduced-motion: no-preference) {
-  html {
-    scroll-snap-type: y proximity;
-  }
+[data-card]:not([data-step="intro"]) {
+  opacity: 0;
 }
 
 /* The scroll reminder: just the pill with a light outline (a soft dark halo

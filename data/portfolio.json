@@ -29,7 +29,7 @@
   "story": {
     "sceneLabel": "Illustration: a cutaway building where each floor is a stage of Ignacio's career. IMD, the guide character, rides the elevator up one floor per job.",
     "intro": {
-      "text": "Product-minded engineer with 10 years building web and mobile products, from startup MVPs to platforms with millions of users. Today I work on the Leboncoin homepage.",
+      "text": "Product-minded engineer with 10 years building web and mobile products, from startup MVPs to platforms with millions of users.",
       "hint": "Ride the elevator up, one floor per job.",
       "scrollCue": "Scroll"
     },
@@ -120,7 +120,11 @@
       "highlights": [
         "Detection runs on a local model, so sensitive data never leaves the browser.",
         "Published on the Chrome Web Store."
-      ]
+      ],
+      "link": {
+        "label": "Chrome Web Store",
+        "href": "https://chromewebstore.google.com/detail/sigiloia/caaolljjabbmmneghlidoaeflnfhjcnd"
+      }
     },
     "stack": {
       "title": "What's in the backpack",

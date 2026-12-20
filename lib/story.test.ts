@@ -24,8 +24,8 @@ import {
   followProgress,
   maxProgressStep,
   STORY_MAX_FRAME,
-  cardVisibility,
-  CARD_FADE,
+  cardOpacity,
+  RIDES,
   cabinAt,
   characterAt,
   clamp,
@@ -367,51 +367,36 @@ describe("progressFor", () => {
   });
 });
 
-describe("cardVisibility", () => {
-  const vh = 900;
-  const nav = 70;
+describe("cardOpacity", () => {
+  it("shows the first card at the start and the last one at the end", () => {
+    expect(cardOpacity("intro", 0)).toBe(1);
+    expect(cardOpacity("contact", 1)).toBe(1);
+    expect(cardOpacity("contact", 0)).toBe(0);
+  });
 
-  it("is hidden below the screen and rises in as its bottom enters", () => {
-    expect(cardVisibility(vh, 400, vh, nav).opacity).toBe(0);
-    expect(cardVisibility(vh, 400, vh, nav).shift).toBeGreaterThan(0);
-    expect(cardVisibility(340, 400, vh, nav)).toEqual({
-      opacity: 1,
-      shift: 0,
-      scale: 1,
+  it("shows a card fully while Bolita stands at that step's spot", () => {
+    STEPS.forEach(({ id }) => {
+      const { arrive, leave, center } = stepWindow(id);
+      expect(cardOpacity(id, center)).toBe(1);
+      if (id !== "intro") expect(cardOpacity(id, arrive)).toBe(1);
+      if (id !== "contact") expect(cardOpacity(id, leave)).toBe(1);
     });
   });
 
-  it("is fully gone before its top reaches the menu", () => {
-    expect(cardVisibility(nav + 12, 400, vh, nav).opacity).toBe(0);
-    expect(cardVisibility(nav, 400, vh, nav).opacity).toBe(0);
-    expect(
-      cardVisibility(nav + 12 + CARD_FADE / 2, 400, vh, nav).opacity,
-    ).toBeCloseTo(0.5);
+  it("never shows two cards at once, and none during an elevator ride", () => {
+    DENSE.forEach((p) => {
+      const shown = STEPS.filter(({ id }) => cardOpacity(id, p) > 0);
+      expect(shown.length).toBeLessThanOrEqual(1);
+      if (RIDES.some(({ board, land }) => p >= board && p <= land))
+        expect(shown.length).toBe(0);
+    });
   });
 
-  it.each([200, 450, 600, 700, 776])(
-    "lets a %ipx card be seen whole at some point",
-    (height) => {
-      let seen = false;
-      for (let top = vh; top > -height; top -= 1) {
-        const v = cardVisibility(top, height, vh, nav);
-        if (v.opacity === 1) {
-          seen = true;
-          expect(top).toBeGreaterThan(nav);
-          expect(top + height).toBeLessThanOrEqual(vh);
-        }
-      }
-      expect(seen).toBe(true);
-    },
-  );
-
-  it("fades monotonically on the way up", () => {
-    let previous = 1;
-    for (let top = 300; top >= 0; top -= 5) {
-      const { opacity } = cardVisibility(top, 400, vh, nav);
-      expect(opacity).toBeLessThanOrEqual(previous);
-      previous = opacity;
-    }
+  it("matches the floor Bolita is on", () => {
+    DENSE.forEach((p) => {
+      const shown = STEPS.find(({ id }) => cardOpacity(id, p) === 1);
+      if (shown) expect(shown.id).toBe(currentStep(p));
+    });
   });
 });
 

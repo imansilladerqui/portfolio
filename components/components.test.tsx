@@ -175,8 +175,12 @@ describe("BuildingStory", () => {
       /class="scroll-reminder[^"]*"[^>]*|data-show="false"[^>]*class="scroll-reminder/,
     );
     expect(count(html, /scroll-cue-dot/g)).toBe(2);
-    // one snap point per card for touch screens
-    expect(count(html, /class="card-stop"/g)).toBe(STEPS.length);
+    // no snap points: they jerk the scroll on touch screens
+    expect(html).not.toContain("card-stop");
+    // every card is tied to its step, so it can follow Bolita's floor
+    STEPS.forEach(({ id }) =>
+      expect(html).toMatch(new RegExp(`data-card="[^"]*" data-step="${id}"`)),
+    );
   });
 
   it("has a single h1 with the name", () => {
@@ -219,11 +223,17 @@ describe("BuildingStory", () => {
     const external = [...html.matchAll(/<a [^>]*target="_blank"[^>]*>/g)].map(
       (m) => m[0],
     );
-    expect(external.length).toBe(2);
+    // GitHub, LinkedIn and the SigiloIA listing on the Chrome Web Store
+    expect(external.length).toBe(3);
     external.forEach((tag) => {
       expect(tag).toContain('rel="noopener noreferrer"');
       expect(tag).toContain(portfolio.a11y.externalLink);
     });
+  });
+
+  it("links the SigiloIA card to its Chrome Web Store listing", () => {
+    expect(html).toContain(`href="${portfolio.story.sideProject.link.href}"`);
+    expect(html).toContain(`>${portfolio.story.sideProject.link.label}<`);
   });
 
   it("shows the SigiloIA extension icon next to its title", () => {

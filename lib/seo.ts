@@ -137,6 +137,7 @@ export const getStructuredData = () => {
         applicationCategory: "BrowserApplication",
         operatingSystem: "Chrome",
         description: story.sideProject.text,
+        url: story.sideProject.link.href,
         author: { "@id": personId },
       },
     ],
@@ -170,6 +171,8 @@ export const toMarkdown = ({ full }: { full: boolean }) => {
     `## Side project: ${story.sideProject.title}`,
     "",
     `${story.sideProject.label}. ${story.sideProject.text}`,
+    "",
+    `[${story.sideProject.link.label}](${story.sideProject.link.href})`,
   );
   if (full)
     lines.push("", ...story.sideProject.highlights.map((h) => `- ${h}`));

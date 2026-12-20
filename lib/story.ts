@@ -305,36 +305,33 @@ export const scrollOffsetFor = (
   viewport: number,
 ) => Math.max(0, stepWindow(id).center) * Math.max(0, sectionHeight - viewport);
 
-/** Band, in px, over which a card fades as it nears the menu. */
-export const CARD_FADE = 220;
-/** Gap kept between a card and the menu or the bottom of the screen. */
-const CARD_GAP = 12;
+/**
+ * Share of the way between two cards (Bolita leaving his spot → reaching the
+ * next one) over which the old card fades out, and again the new one fades
+ * in. The ride in between plays with no card over it.
+ */
+export const CARD_CROSSFADE = 0.3;
 
 /**
- * Opacity and motion of a text card from where it is on screen. It rises in
- * as its bottom edge enters and fades out before its top touches the menu.
- * For tall cards the fade band shrinks, so every card is fully visible at
- * some point of the scroll.
+ * Opacity (0 to 1) of a step's card when the story is at progress p. Cards
+ * follow Bolita, not the scroll: a card is fully shown while he stands at his
+ * spot for that step (arrive → leave), so it always matches the floor he is
+ * on, however fast the page was scrolled. The first card is up from the very
+ * start and the last one stays to the end.
  */
-export const cardVisibility = (
-  top: number,
-  height: number,
-  viewport: number,
-  navBottom: number,
-) => {
-  const bottom = top + height;
-  const enterBand = Math.min(viewport * 0.3, 220);
-  const enter = clamp((viewport - CARD_GAP + enterBand - bottom) / enterBand);
-  const room = viewport - CARD_GAP - (navBottom + CARD_GAP) - height;
-  const band = clamp(room, 24, CARD_FADE);
-  const leave = clamp((top - navBottom - CARD_GAP) / band);
-  const opacity = Math.min(enter, leave);
-  const eased = easeInOut(enter);
-  return {
-    opacity,
-    shift: (1 - eased) * 36 - (1 - leave) * 18,
-    scale: 0.96 + 0.04 * eased,
-  };
+export const cardOpacity = (id: StepId, p: number) => {
+  const i = STEPS.findIndex((step) => step.id === id);
+  if (i < 0) return 0;
+  const { arrive, leave } = stepWindow(id);
+  const from = i === 0 ? -Infinity : arrive;
+  const to = i === STEPS.length - 1 ? Infinity : leave;
+  if (p >= from && p <= to) return 1;
+  if (p < from) {
+    const fade = (from - stepWindow(STEPS[i - 1].id).leave) * CARD_CROSSFADE;
+    return clamp(1 - (from - p) / fade);
+  }
+  const fade = (stepWindow(STEPS[i + 1].id).arrive - to) * CARD_CROSSFADE;
+  return clamp(1 - (p - to) / fade);
 };
 
 /**

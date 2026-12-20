@@ -63,6 +63,8 @@ export interface Story {
     label: string;
     text: string;
     highlights: string[];
+    /** Where to get it (the Chrome Web Store listing). */
+    link: { label: string; href: string };
   };
   stack: {
     title: string;

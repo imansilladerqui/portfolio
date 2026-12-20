@@ -44,18 +44,22 @@ import {
   maxProgressStep,
   scrollOffsetFor,
   stepWindow,
-  cardVisibility,
+  cardOpacity,
   skyAt,
   viewBoxFor,
   type StepId,
 } from "@/lib/story";
 import type { Portfolio, StoryChapter } from "@/types/portfolio";
 
+// Cards sit still over the scene, all in one spot (bottom on phones, left and
+// centred on desktop), and fade in and out with Bolita (see cardOpacity), so
+// the card on screen is always the floor he is on. A card taller than the
+// room under the menu (small phones) scrolls inside instead of being cut off.
 const card =
-  "pointer-events-auto w-full max-w-[440px] rounded-3xl bg-white/95 p-6 text-ink shadow-[0_20px_60px_-20px_rgba(27,21,48,0.45)] sm:p-8";
-const kicker = "text-sm font-semibold text-teal";
+  "pointer-events-auto w-full max-w-[440px] self-end overflow-y-auto overscroll-contain rounded-3xl bg-white p-5 text-ink shadow-[0_20px_60px_-20px_rgba(27,21,48,0.45)] [grid-area:1/1] max-h-full sm:p-8 lg:self-center lg:bg-white/95";
+const kicker = "text-sm font-semibold tracking-wide text-teal";
 const titleText =
-  "font-display text-[clamp(1.6rem,3vw,2.2rem)] leading-[1.08] font-bold";
+  "font-display text-[clamp(1.5rem,3vw,2.2rem)] leading-[1.1] font-bold text-balance";
 const title = `mt-2 ${titleText}`;
 const focusRing =
   "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal";
@@ -76,13 +80,15 @@ const contactIcons = {
 const FLOOR_SHORT = ["G", "1", "2", "3", "4", "5"];
 
 const Chapter = ({ chapter }: { chapter: StoryChapter }) => (
-  <article data-card className={card}>
+  <article data-card data-step={chapter.id} className={card}>
     <p className={kicker}>{chapter.period}</p>
     <h2 className={title}>{chapter.company}</h2>
     <p className="mt-1 text-[0.95rem] font-semibold text-ink-soft">
       {chapter.role} · {chapter.place}
     </p>
-    <p className="mt-4 leading-relaxed text-ink-soft">{chapter.summary}</p>
+    <p className="mt-3 leading-relaxed text-ink-soft sm:mt-4">
+      {chapter.summary}
+    </p>
     <ul className="mt-3 space-y-1.5 text-[0.95rem] leading-relaxed text-ink-soft">
       {chapter.highlights.map((line) => (
         <li key={line} className="flex gap-2">
@@ -105,7 +111,8 @@ export const BuildingStory = ({ portfolio }: { portfolio: Portfolio }) => {
   const charRef = useRef<SVGGElement>(null);
   const duckRef = useRef<SVGGElement>(null);
   const cabinRef = useRef<SVGGElement>(null);
-  const navRef = useRef<HTMLElement>(null);
+  /** Story progress as drawn (where Bolita is), for the focus handler. */
+  const shownProgress = useRef(0);
   /** Scroll reminder that stays on screen once the intro card has gone. */
   const cueRef = useRef<HTMLDivElement>(null);
   /** Where the mouse wheel is easing the page to (null: not easing). */
@@ -115,8 +122,6 @@ export const BuildingStory = ({ portfolio }: { portfolio: Portfolio }) => {
    * story gets there, it may move fast instead of at the capped pace.
    */
   const jumpTo = useRef<number | null>(null);
-  /** Touch screens: one snap point per card, where it sits centred. */
-  const stopRefs = useRef<Array<HTMLSpanElement | null>>([]);
   const [active, setActive] = useState<StepId>("intro");
 
   useEffect(() => {
@@ -213,7 +218,7 @@ export const BuildingStory = ({ portfolio }: { portfolio: Portfolio }) => {
 
       cabin.setAttribute("transform", `translate(${SHAFT_X} ${cabinAt(p)})`);
 
-      const step = currentStep(target);
+      const step = currentStep(p);
       if (step !== lastStep) {
         lastStep = step;
         setActive(step);
@@ -234,37 +239,27 @@ export const BuildingStory = ({ portfolio }: { portfolio: Portfolio }) => {
       );
       svg.setAttribute("viewBox", `${box.x} ${box.y} ${box.w} ${box.h}`);
 
-      // Cards rise in from below and fade out before reaching the menu.
-      const navBottom = navRef.current?.getBoundingClientRect().bottom ?? 0;
+      // Cards follow Bolita, not the scroll: each one is up while he stands
+      // at its spot, and cross-fades (with a small rise) when he moves on.
+      shownProgress.current = p;
       cards.forEach((el) => {
-        const r = el.getBoundingClientRect();
-        if (r.bottom < -50 || r.top > window.innerHeight + 50) return;
-        const v = cardVisibility(
-          r.top,
-          r.height,
-          window.innerHeight,
-          navBottom,
-        );
-        el.style.opacity = v.opacity.toFixed(3);
+        const id = el.dataset.step;
+        if (!id || !isStepId(id)) return;
+        const opacity = cardOpacity(id, p).toFixed(3);
+        if (el.style.opacity === opacity) return;
+        el.style.opacity = opacity;
         el.style.transform = reduced
           ? ""
-          : `translateY(${v.shift.toFixed(1)}px) scale(${v.scale.toFixed(4)})`;
-        el.style.pointerEvents = v.opacity < 0.2 ? "none" : "";
+          : `translateY(${((1 - +opacity) * 16).toFixed(1)}px)`;
+        el.style.pointerEvents = +opacity < 0.2 ? "none" : "";
       });
 
       // Once the intro card (and its scroll cue) has gone, a small cue stays
       // in a corner until the last card shows up: there is always more below.
-      const seen = (el: HTMLElement | undefined) => {
-        if (!el) return 0;
-        const r = el.getBoundingClientRect();
-        if (r.bottom < 0 || r.top > window.innerHeight) return 0;
-        return cardVisibility(r.top, r.height, window.innerHeight, navBottom)
-          .opacity;
-      };
       const cue = cueRef.current;
       if (cue) {
         const show =
-          seen(cards[0]) < 0.4 && seen(cards[cards.length - 1]) < 0.3;
+          cardOpacity("intro", p) < 0.4 && cardOpacity("contact", p) < 0.3;
         if (cue.dataset.show !== String(show)) cue.dataset.show = String(show);
       }
 
@@ -273,34 +268,6 @@ export const BuildingStory = ({ portfolio }: { portfolio: Portfolio }) => {
 
     frame = requestAnimationFrame(draw);
     return () => cancelAnimationFrame(frame);
-  }, []);
-
-  // Touch screens can't have their momentum slowed, so each card gets a snap
-  // point (see .card-stop in globals.css) where the scroll tends to stop.
-  useEffect(() => {
-    const place = () => {
-      const section = sectionRef.current;
-      if (!section) return;
-      section
-        .querySelectorAll<HTMLElement>("[data-card]")
-        .forEach((card, i) => {
-          const stop = stopRefs.current[i];
-          if (!stop) return;
-          // Layout position (offsetTop ignores the fade's transform).
-          let top = 0;
-          for (
-            let el: HTMLElement | null = card;
-            el && el !== section;
-            el = el.offsetParent as HTMLElement | null
-          )
-            top += el.offsetTop;
-          // Rest with the card's bottom just above the screen's bottom edge.
-          stop.style.top = `${Math.round(top + card.offsetHeight + 24)}px`;
-        });
-    };
-    place();
-    window.addEventListener("resize", place);
-    return () => window.removeEventListener("resize", place);
   }, []);
 
   // Wheel and trackpad: cap each event and ease it slowly, so no floor is
@@ -398,7 +365,6 @@ export const BuildingStory = ({ portfolio }: { portfolio: Portfolio }) => {
     cancelAnimationFrame(jumpFrame.current);
     jumpFrame.current = 0;
     jumpTo.current = null;
-    document.documentElement.style.removeProperty("scroll-snap-type");
   };
 
   // The visitor takes over (wheel, touch, keys): stop the menu jump there.
@@ -440,8 +406,6 @@ export const BuildingStory = ({ portfolio }: { portfolio: Portfolio }) => {
     const start = window.scrollY;
     const duration = jumpDuration(end - start, window.innerHeight);
     jumpTo.current = id === "street" ? 0 : Math.max(0, stepWindow(id).center);
-    // Snap points would pull the ride towards the cards it passes.
-    document.documentElement.style.setProperty("scroll-snap-type", "none");
     let began = -1;
     const ride = (now: number) => {
       if (began < 0) began = now;
@@ -451,6 +415,16 @@ export const BuildingStory = ({ portfolio }: { portfolio: Portfolio }) => {
       else endJump();
     };
     jumpFrame.current = requestAnimationFrame(ride);
+  };
+
+  // Keyboard: tabbing into a card that is not up (a contact link, say) rides
+  // to its step, so focus never lands on something hidden.
+  const onFocusCard = (event: React.FocusEvent) => {
+    const id = (event.target as Element)
+      .closest("[data-step]")
+      ?.getAttribute("data-step");
+    if (!id || !isStepId(id)) return;
+    if (cardOpacity(id, shownProgress.current) < 1) goTo(id);
   };
 
   const floorButtons: Array<{ id: StepId; label: string; name: string }> = [
@@ -465,9 +439,6 @@ export const BuildingStory = ({ portfolio }: { portfolio: Portfolio }) => {
     active === "sigilo" || active === "stack" || active === "contact";
   const stepHeight = (id: StepId) =>
     `${STEPS.find((step) => step.id === id)?.vh ?? 100}svh`;
-  // On desktop, cards are centred in the space below the menu.
-  const stepClass =
-    "flex items-end px-4 pb-6 sm:px-10 lg:items-center lg:pt-[88px] lg:pb-0";
 
   return (
     <section
@@ -477,16 +448,6 @@ export const BuildingStory = ({ portfolio }: { portfolio: Portfolio }) => {
       className="relative"
       style={{ height: `${TOTAL_VH}svh` }}
     >
-      {STEPS.map(({ id }, i) => (
-        <span
-          key={id}
-          aria-hidden
-          className="card-stop"
-          ref={(node) => {
-            stopRefs.current[i] = node;
-          }}
-        />
-      ))}
       <div
         ref={stageRef}
         className="sticky top-0 h-svh overflow-hidden"
@@ -541,7 +502,6 @@ export const BuildingStory = ({ portfolio }: { portfolio: Portfolio }) => {
         {/* integrated navigation: logo and one stop per floor */}
         <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex flex-wrap items-start justify-between gap-2 p-3 sm:p-4">
           <nav
-            ref={navRef}
             aria-label={a11y.navigation}
             className="pointer-events-auto flex max-w-full items-center gap-0.5 overflow-x-auto rounded-full bg-white/90 p-1.5 shadow-md sm:gap-1"
           >
@@ -554,7 +514,7 @@ export const BuildingStory = ({ portfolio }: { portfolio: Portfolio }) => {
               aria-label={a11y.backToTop}
               data-track="nav_click"
               data-track-target="street"
-              className={`shrink-0 rounded-full px-2 py-1 ${focusRing}`}
+              className={`flex h-9 shrink-0 items-center rounded-full px-2 ${focusRing}`}
             >
               <Image
                 src="/imd-logo-light.png"
@@ -581,7 +541,7 @@ export const BuildingStory = ({ portfolio }: { portfolio: Portfolio }) => {
                   }}
                   aria-label={button.name}
                   aria-current={current ? "location" : undefined}
-                  className={`flex h-8 min-w-8 shrink-0 cursor-pointer items-center justify-center rounded-full px-2 text-[0.8rem] font-semibold transition-colors sm:h-9 sm:min-w-9 sm:px-2.5 sm:text-sm ${
+                  className={`flex h-9 min-w-9 shrink-0 cursor-pointer items-center justify-center rounded-full px-2 text-sm font-semibold transition-colors sm:px-2.5 ${
                     current ? "bg-ink text-white" : "text-ink hover:bg-ink/8"
                   } ${focusRing}`}
                 >
@@ -591,11 +551,13 @@ export const BuildingStory = ({ portfolio }: { portfolio: Portfolio }) => {
             })}
           </nav>
         </div>
-      </div>
 
-      <div className="pointer-events-none absolute inset-0">
-        <div className={stepClass} style={{ height: stepHeight("intro") }}>
-          <div data-card className={card}>
+        {/* the text cards, stacked in one spot; one is up at a time */}
+        <div
+          onFocus={onFocusCard}
+          className="pointer-events-none absolute inset-x-0 top-[72px] bottom-0 grid grid-cols-[minmax(0,1fr)] grid-rows-[minmax(0,1fr)] px-4 pb-6 sm:top-[80px] sm:px-10 lg:top-[88px] lg:pb-8"
+        >
+          <div data-card data-step="intro" className={card}>
             <p className={kicker}>{identity.role}</p>
             <h1 className="mt-2 font-display text-[clamp(2rem,4vw,2.9rem)] leading-[1.05] font-bold">
               {identity.name}
@@ -618,27 +580,12 @@ export const BuildingStory = ({ portfolio }: { portfolio: Portfolio }) => {
               </p>
             </div>
           </div>
-        </div>
 
-        {story.chapters.map((chapter) => (
-          <div
-            key={chapter.id}
-            id={chapter.id}
-            data-track-view={`floor_${chapter.id}`}
-            className={stepClass}
-            style={{ height: stepHeight(chapter.id) }}
-          >
-            <Chapter chapter={chapter} />
-          </div>
-        ))}
+          {story.chapters.map((chapter) => (
+            <Chapter key={chapter.id} chapter={chapter} />
+          ))}
 
-        <div
-          id="sigilo"
-          data-track-view="side_project"
-          className={stepClass}
-          style={{ height: stepHeight("sigilo") }}
-        >
-          <article data-card className={card}>
+          <article data-card data-step="sigilo" className={card}>
             <p className={kicker}>{story.sideProject.label}</p>
             <div className="mt-2 flex items-center gap-3">
               <Image
@@ -664,16 +611,30 @@ export const BuildingStory = ({ portfolio }: { portfolio: Portfolio }) => {
                 </li>
               ))}
             </ul>
+            <a
+              href={story.sideProject.link.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${story.sideProject.link.label} ${a11y.externalLink}`}
+              data-track="cta_click"
+              data-track-target="sigiloia_chrome_store"
+              className={`group mt-5 inline-flex min-h-11 items-center gap-2 rounded-full bg-teal/8 px-4 py-2 text-[0.95rem] font-semibold text-ink ring-1 ring-teal/25 transition-colors hover:bg-teal/15 hover:ring-teal/40 ${focusRing}`}
+            >
+              {story.sideProject.link.label}
+              <span
+                aria-hidden="true"
+                className="text-teal transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              >
+                ↗
+              </span>
+            </a>
           </article>
-        </div>
 
-        <div
-          id="stack"
-          data-track-view="stack"
-          className={stepClass}
-          style={{ height: stepHeight("stack") }}
-        >
-          <article data-card className={`${card} lg:max-w-[600px]`}>
+          <article
+            data-card
+            data-step="stack"
+            className={`${card} lg:max-w-[600px]`}
+          >
             <h2 className={title}>{story.stack.title}</h2>
             <p className="mt-3 leading-relaxed text-ink-soft">
               {story.stack.text}
@@ -687,15 +648,12 @@ export const BuildingStory = ({ portfolio }: { portfolio: Portfolio }) => {
               ))}
             </dl>
           </article>
-        </div>
 
-        <div
-          id="contact"
-          data-track-view="contact"
-          className={`${stepClass} lg:items-end lg:pb-[16svh]`}
-          style={{ height: stepHeight("contact") }}
-        >
-          <article data-card className={card}>
+          <article
+            data-card
+            data-step="contact"
+            className={`${card} lg:mb-[16svh] lg:self-end`}
+          >
             <h2 className={title}>{story.contact.title}</h2>
             <p className="mt-3 leading-relaxed text-ink-soft">
               {story.contact.text}
@@ -734,6 +692,34 @@ export const BuildingStory = ({ portfolio }: { portfolio: Portfolio }) => {
             </p>
           </article>
         </div>
+      </div>
+
+      {/* one scroll stretch per step: anchors, view tracking and wheel stops */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+        <div style={{ height: stepHeight("intro") }} />
+        {story.chapters.map((chapter) => (
+          <div
+            key={chapter.id}
+            id={chapter.id}
+            data-track-view={`floor_${chapter.id}`}
+            style={{ height: stepHeight(chapter.id) }}
+          />
+        ))}
+        <div
+          id="sigilo"
+          data-track-view="side_project"
+          style={{ height: stepHeight("sigilo") }}
+        />
+        <div
+          id="stack"
+          data-track-view="stack"
+          style={{ height: stepHeight("stack") }}
+        />
+        <div
+          id="contact"
+          data-track-view="contact"
+          style={{ height: stepHeight("contact") }}
+        />
       </div>
     </section>
   );
