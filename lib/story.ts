@@ -6,6 +6,8 @@
  * scene it describes always line up. Kept free of the DOM for unit tests.
  */
 import {
+  FLOORS,
+  FLOOR_H,
   GROUND,
   ROOF,
   SHAFT_X,
@@ -337,7 +339,7 @@ export const cardOpacity = (id: StepId, p: number) => {
 /**
  * Fastest the story may advance per frame, in viewport heights. Whatever
  * moves the page (keyboard, scrollbar, a hard flick), the elevator and
- * Bolita follow at most this fast. Menu jumps pass `Infinity`.
+ * Bolita follow at most this fast. Menu jumps skip it and land at once.
  */
 export const STORY_MAX_FRAME = 0.009;
 
@@ -363,4 +365,122 @@ export const followProgress = (
 export const maxProgressStep = (sectionHeight: number, viewport: number) => {
   const range = sectionHeight - viewport;
   return range <= 0 ? 1 : (STORY_MAX_FRAME * viewport) / range;
+};
+
+/* ---------------------------------------------------------------------------
+ * Menu trips. Picking a floor in the menu doesn't replay the story floor by
+ * floor: Bolita walks to the elevator, the cabin goes straight to that floor
+ * with no stops on the way, and he walks out to his spot there.
+ */
+
+export interface Point {
+  x: number;
+  y: number;
+}
+
+export interface TripLeg {
+  /** walk: on foot. wait: at the elevator door. ride: in the cabin. */
+  kind: "walk" | "wait" | "ride";
+  from: Point;
+  to: Point;
+  ms: number;
+}
+
+/** Walking pace on a menu trip, in world units per ms. */
+export const TRIP_WALK = 0.7;
+/** Pause at the elevator door, before and after the ride. */
+export const TRIP_DOOR_MS = 200;
+/** Ride time: a base plus a little per floor, within these limits. */
+export const TRIP_RIDE_BASE_MS = 300;
+export const TRIP_FLOOR_MS = 200;
+export const TRIP_RIDE_MIN_MS = 600;
+export const TRIP_RIDE_MAX_MS = 1500;
+
+/** The floor (0: ground, FLOORS: roof) whose feet line is closest to y. */
+export const floorOf = (y: number) =>
+  clamp(Math.round((feetY(0) - y) / FLOOR_H), 0, FLOORS);
+
+const walkLeg = (from: Point, to: Point): TripLeg => ({
+  kind: "walk",
+  from,
+  to,
+  ms: Math.hypot(to.x - from.x, to.y - from.y) / TRIP_WALK,
+});
+
+/** The legs of a menu trip from where Bolita is to where he should end up. */
+export const planTrip = (from: Point, to: Point): TripLeg[] => {
+  const start = floorOf(from.y);
+  const end = floorOf(to.y);
+  const legs: TripLeg[] =
+    start === end
+      ? [walkLeg(from, to)]
+      : (() => {
+          const door: Point = { x: SHAFT_X, y: feetY(start) };
+          const exit: Point = { x: SHAFT_X, y: feetY(end) };
+          const ride = clamp(
+            TRIP_RIDE_BASE_MS + Math.abs(end - start) * TRIP_FLOOR_MS,
+            TRIP_RIDE_MIN_MS,
+            TRIP_RIDE_MAX_MS,
+          );
+          return [
+            walkLeg(from, door),
+            { kind: "wait", from: door, to: door, ms: TRIP_DOOR_MS },
+            { kind: "ride", from: door, to: exit, ms: ride },
+            { kind: "wait", from: exit, to: exit, ms: TRIP_DOOR_MS },
+            walkLeg(exit, to),
+          ];
+        })();
+  return legs.filter((leg) => leg.ms >= 1);
+};
+
+export const tripDuration = (legs: readonly TripLeg[]) =>
+  legs.reduce((sum, leg) => sum + leg.ms, 0);
+
+export interface TripFrame extends Point {
+  /** Cabin floor line. */
+  cabin: number;
+  walking: boolean;
+  riding: boolean;
+  /** 0 → 1 over the last walk to his spot: the new card fades in with it. */
+  arriving: number;
+  done: boolean;
+}
+
+/** Where everything is, `elapsed` ms into a trip. */
+export const tripFrame = (
+  legs: readonly TripLeg[],
+  elapsed: number,
+): TripFrame => {
+  let left = Math.max(0, elapsed);
+  for (let i = 0; i < legs.length; i++) {
+    const leg = legs[i];
+    const last = i === legs.length - 1;
+    if (left < leg.ms || last) {
+      // (a hair of slack: the legs' times add up with rounding errors)
+      const k = left >= leg.ms - 0.001 ? 1 : clamp(left / leg.ms);
+      const t = leg.kind === "ride" ? easeInOut(k) : k;
+      const x = k >= 1 ? leg.to.x : lerp(leg.from.x, leg.to.x, t);
+      const y = k >= 1 ? leg.to.y : lerp(leg.from.y, leg.to.y, t);
+      const inShaft = Math.abs(x - SHAFT_X) < 0.5;
+      return {
+        x,
+        y,
+        cabin: inShaft ? y + (floorY(0) - feetY(0)) : floorY(floorOf(y)),
+        walking: leg.kind === "walk" && k < 1,
+        riding: leg.kind === "ride" && k < 1,
+        arriving: last && leg.kind === "walk" ? k : 0,
+        done: last && k >= 1,
+      };
+    }
+    left -= leg.ms;
+  }
+  return {
+    x: 0,
+    y: 0,
+    cabin: GROUND,
+    walking: false,
+    riding: false,
+    arriving: 1,
+    done: true,
+  };
 };

@@ -9,10 +9,6 @@ import {
   deltaInPixels,
   detentFactor,
   isVerticalWheel,
-  jumpDuration,
-  rideAt,
-  JUMP_MAX_MS,
-  JUMP_MIN_MS,
   nextWheelTarget,
   stepTowards,
 } from "./wheel";
@@ -165,54 +161,5 @@ describe("detentFactor (cards hold at the centre)", () => {
       position = target;
     }
     expect(position - 2000).toBeLessThan(vh * DETENT_HOLD);
-  });
-});
-
-describe("jumpDuration (menu jumps ride slowly)", () => {
-  const vh = 800;
-
-  it("takes at least the minimum, even for a short hop", () => {
-    expect(jumpDuration(0, vh)).toBe(JUMP_MIN_MS);
-    expect(jumpDuration(vh * 1, vh)).toBe(JUMP_MIN_MS);
-  });
-
-  it("takes longer the further it goes, in both directions", () => {
-    expect(jumpDuration(vh * 4, vh)).toBeGreaterThan(jumpDuration(vh * 2, vh));
-    expect(jumpDuration(-vh * 4, vh)).toBe(jumpDuration(vh * 4, vh));
-  });
-
-  it("rides from the street to floor 4 in a few seconds, not in a blink", () => {
-    // street to floor 4 is about 6.5 screens
-    const ms = jumpDuration(vh * 6.5, vh);
-    expect(ms).toBeGreaterThan(9000);
-    expect(ms).toBeLessThanOrEqual(JUMP_MAX_MS);
-  });
-
-  it("is capped for the longest rides", () => {
-    expect(jumpDuration(vh * 50, vh)).toBe(JUMP_MAX_MS);
-    expect(jumpDuration(100, 0)).toBe(JUMP_MIN_MS);
-  });
-});
-
-describe("rideAt (menu jumps move like an elevator)", () => {
-  it("starts at 0, ends at 1 and is half-way at half time", () => {
-    expect(rideAt(0)).toBe(0);
-    expect(rideAt(1)).toBeCloseTo(1);
-    expect(rideAt(0.5)).toBeCloseTo(0.5);
-  });
-
-  it("always moves forward", () => {
-    let previous = 0;
-    for (let t = 0.01; t <= 1; t += 0.01) {
-      expect(rideAt(t)).toBeGreaterThanOrEqual(previous);
-      previous = rideAt(t);
-    }
-  });
-
-  it("cruises at a steady pace, never far above the average", () => {
-    const speed = (t: number) => (rideAt(t + 0.001) - rideAt(t)) / 0.001;
-    expect(speed(0.4)).toBeCloseTo(speed(0.6));
-    expect(speed(0.5)).toBeLessThan(1.3);
-    expect(speed(0.01)).toBeLessThan(speed(0.3));
   });
 });

@@ -21,8 +21,6 @@ import { trackEvent, trackOnce } from "@/lib/analytics";
 import {
   deltaInPixels,
   detentFactor,
-  jumpDuration,
-  rideAt,
   isVerticalWheel,
   nextWheelTarget,
   stepTowards,
@@ -43,8 +41,13 @@ import {
   followProgress,
   maxProgressStep,
   scrollOffsetFor,
-  stepWindow,
   cardOpacity,
+  planTrip,
+  stepWindow,
+  tripDuration,
+  tripFrame,
+  type Point,
+  type TripLeg,
   skyAt,
   viewBoxFor,
   type StepId,
@@ -118,10 +121,20 @@ export const BuildingStory = ({ portfolio }: { portfolio: Portfolio }) => {
   /** Where the mouse wheel is easing the page to (null: not easing). */
   const wheelTarget = useRef<number | null>(null);
   /**
-   * Destination progress of a menu jump in flight (null: none). Until the
-   * story gets there, it may move fast instead of at the capped pace.
+   * Menu trip in flight (null: none): Bolita walks to the elevator, rides
+   * straight to the floor picked and walks out to his spot, while the page is
+   * already there. `start` is set on its first frame.
    */
-  const jumpTo = useRef<number | null>(null);
+  const trip = useRef<{
+    legs: TripLeg[];
+    from: number;
+    to: number;
+    start: number;
+  } | null>(null);
+  /** Where Bolita was last drawn, where a menu trip starts from. */
+  const drawn = useRef<Point>(characterAt(0));
+  /** Reduced motion: a menu jump lands at once on the next frame. */
+  const landNext = useRef(false);
   const [active, setActive] = useState<StepId>("intro");
 
   useEffect(() => {
@@ -155,32 +168,57 @@ export const BuildingStory = ({ portfolio }: { portfolio: Portfolio }) => {
     const draw = (time: number) => {
       const rect = section.getBoundingClientRect();
       const target = progressFor(rect.top, rect.height, window.innerHeight);
-      const cap =
-        jumpTo.current === null
-          ? maxProgressStep(rect.height, window.innerHeight)
-          : Infinity;
+      const cap = maxProgressStep(rect.height, window.innerHeight);
       const frames =
         lastTime < 0 ? 1 : Math.min(time - lastTime, 250) / FRAME_MS;
       lastTime = time;
+      const landed = landNext.current;
+      landNext.current = false;
+      // a menu trip plays on its own clock; when it ends, the story is there
+      const going = trip.current;
+      if (going && going.start < 0) going.start = time;
+      const at = going ? tripFrame(going.legs, time - going.start) : null;
+      const live = going && at && !at.done ? { ...going, at } : null;
+      const arrived = going !== null && live === null;
+      if (arrived) {
+        trip.current = null;
+        smooth = going.to;
+      }
       const before = smooth;
-      smooth = reduced ? target : followProgress(smooth, target, cap, frames);
-      // the elevator does not leave until the duck is in the cabin
-      smooth = holdForBoarding(
-        before,
-        smooth,
-        reduced ||
-          duckAboard(duck, {
-            x: prev.x,
-            heading,
-            inShaft: true,
-            riding: false,
-          }),
-      );
-      if (jumpTo.current !== null && Math.abs(smooth - jumpTo.current) < 0.002)
-        jumpTo.current = null;
-      const p = smooth;
+      if (landed) smooth = target;
+      else if (!live && !arrived) {
+        smooth = reduced ? target : followProgress(smooth, target, cap, frames);
+        // the elevator does not leave until the duck is in the cabin
+        smooth = holdForBoarding(
+          before,
+          smooth,
+          reduced ||
+            duckAboard(duck, {
+              x: prev.x,
+              heading,
+              inShaft: true,
+              riding: false,
+            }),
+        );
+      }
+      const p = live
+        ? live.from +
+          (live.to - live.from) *
+            Math.min(1, (time - live.start) / tripDuration(live.legs))
+        : smooth;
 
-      const pos = characterAt(p);
+      const pos = live
+        ? {
+            x: live.at.x,
+            y: live.at.y,
+            walking: live.at.walking,
+            waving: false,
+            hushing: false,
+          }
+        : characterAt(p);
+      drawn.current = pos;
+      // after a menu jump, Bolita is already there, with the duck beside him
+      if (landed) prev = pos;
       const bob = pos.walking ? Math.abs(Math.sin(pos.x * 0.09)) * -3 : 0;
       me.setAttribute(
         "transform",
@@ -196,9 +234,11 @@ export const BuildingStory = ({ portfolio }: { portfolio: Portfolio }) => {
         x: pos.x,
         heading,
         inShaft,
-        riding: inShaft && pos.y !== prev.y,
+        riding: (live?.at.riding ?? false) || (inShaft && pos.y !== prev.y),
       };
-      duck = stepDuck(duck, leader, frames * FRAME_MS, reduced);
+      duck = landed
+        ? startDuck(leader)
+        : stepDuck(duck, leader, frames * FRAME_MS, reduced);
       prev = pos;
       duckEl.setAttribute(
         "transform",
@@ -216,9 +256,13 @@ export const BuildingStory = ({ portfolio }: { portfolio: Portfolio }) => {
         el.setAttribute("transform", `rotate(${angle} ${el.dataset.origin})`);
       });
 
-      cabin.setAttribute("transform", `translate(${SHAFT_X} ${cabinAt(p)})`);
+      cabin.setAttribute(
+        "transform",
+        `translate(${SHAFT_X} ${live ? live.at.cabin : cabinAt(p)})`,
+      );
 
-      const step = currentStep(p);
+      // on a trip, the menu already shows the floor picked
+      const step = currentStep(live ? live.to : p);
       if (step !== lastStep) {
         lastStep = step;
         setActive(step);
@@ -241,11 +285,23 @@ export const BuildingStory = ({ portfolio }: { portfolio: Portfolio }) => {
 
       // Cards follow Bolita, not the scroll: each one is up while he stands
       // at its spot, and cross-fades (with a small rise) when he moves on.
-      shownProgress.current = p;
+      // On a trip, the card he leaves fades out as he sets off, the floors on
+      // the way show none, and the new one fades in as he walks to his spot.
+      shownProgress.current = live ? live.to : p;
+      const leaving = live ? currentStep(live.from) : null;
+      const setOff = live ? Math.min(1, (time - live.start) / 300) : 0;
       cards.forEach((el) => {
         const id = el.dataset.step;
         if (!id || !isStepId(id)) return;
-        const opacity = cardOpacity(id, p).toFixed(3);
+        const opacity = (
+          live
+            ? id === step
+              ? Math.max(live.at.arriving, id === leaving ? 1 - setOff : 0)
+              : id === leaving
+                ? 1 - setOff
+                : 0
+            : cardOpacity(id, p)
+        ).toFixed(3);
         if (el.style.opacity === opacity) return;
         el.style.opacity = opacity;
         el.style.transform = reduced
@@ -356,65 +412,35 @@ export const BuildingStory = ({ portfolio }: { portfolio: Portfolio }) => {
     };
   }, []);
 
-  /** Scrolls so the step's card is centred; the elevator follows. */
-  /** Animation frame of the menu jump in flight (0: none). */
-  const jumpFrame = useRef(0);
-
-  /** Ends a menu jump: the story goes back to its capped pace. */
-  const endJump = () => {
-    cancelAnimationFrame(jumpFrame.current);
-    jumpFrame.current = 0;
-    jumpTo.current = null;
-  };
-
-  // The visitor takes over (wheel, touch, keys): stop the menu jump there.
-  useEffect(() => {
-    const stop = () => {
-      if (jumpFrame.current) endJump();
-    };
-    const events = ["wheel", "touchstart", "keydown", "mousedown"] as const;
-    events.forEach((name) =>
-      window.addEventListener(name, stop, { passive: true }),
-    );
-    return () => {
-      events.forEach((name) => window.removeEventListener(name, stop));
-      cancelAnimationFrame(jumpFrame.current);
-    };
-  }, []);
-
   /**
-   * Rides to the step's card (or down to the street) at an unhurried pace (jumpDuration), so the
-   * visitor sees the elevator pass each floor on the way.
+   * Takes Bolita straight to the step's floor (or down to the street): the
+   * page jumps there at once, and he rides the elevator directly to that
+   * floor, with no stops on the way (planTrip).
    */
   const goTo = (id: StepId | "street") => {
     const section = sectionRef.current;
     if (!section) return;
-    endJump();
     wheelTarget.current = null;
     const end =
       id === "street"
         ? 0
         : section.offsetTop +
           scrollOffsetFor(id, section.offsetHeight, window.innerHeight);
+    window.scrollTo({ top: end, behavior: "instant" });
     const reduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     ).matches;
     if (reduced) {
-      window.scrollTo(0, end);
+      landNext.current = true;
       return;
     }
-    const start = window.scrollY;
-    const duration = jumpDuration(end - start, window.innerHeight);
-    jumpTo.current = id === "street" ? 0 : Math.max(0, stepWindow(id).center);
-    let began = -1;
-    const ride = (now: number) => {
-      if (began < 0) began = now;
-      const t = Math.min(1, (now - began) / duration);
-      window.scrollTo(0, start + (end - start) * rideAt(t));
-      if (t < 1) jumpFrame.current = requestAnimationFrame(ride);
-      else endJump();
+    const to = id === "street" ? 0 : Math.max(0, stepWindow(id).center);
+    trip.current = {
+      legs: planTrip(drawn.current, characterAt(to)),
+      from: shownProgress.current,
+      to,
+      start: -1,
     };
-    jumpFrame.current = requestAnimationFrame(ride);
   };
 
   // Keyboard: tabbing into a card that is not up (a contact link, say) rides

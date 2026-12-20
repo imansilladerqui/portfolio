@@ -25,6 +25,11 @@ import {
   maxProgressStep,
   STORY_MAX_FRAME,
   cardOpacity,
+  floorOf,
+  planTrip,
+  tripDuration,
+  tripFrame,
+  TRIP_RIDE_MAX_MS,
   RIDES,
   cabinAt,
   characterAt,
@@ -461,5 +466,68 @@ describe("elevator waits for the duck", () => {
     // mid-ride or away from the elevator, nothing is held
     expect(holdForBoarding(board + 0.001, land, false)).toBe(land);
     expect(holdForBoarding(0, board - 0.001, false)).toBe(board - 0.001);
+  });
+});
+
+describe("menu trips", () => {
+  const spot = (id: Parameters<typeof stepWindow>[0]) =>
+    characterAt(Math.max(0, stepWindow(id).center));
+
+  it("knows which floor a feet line is on", () => {
+    expect(floorOf(spot("idb").y)).toBe(0);
+    expect(floorOf(spot("qmenta").y)).toBe(3);
+    expect(floorOf(spot("contact").y)).toBe(6);
+    expect(floorOf(characterAt(0).y)).toBe(0); // the street
+  });
+
+  it("rides straight to the floor picked, with no stop on the way", () => {
+    const legs = planTrip(spot("warner"), spot("socios"));
+    expect(legs.map((leg) => leg.kind)).toEqual([
+      "walk",
+      "wait",
+      "ride",
+      "wait",
+      "walk",
+    ]);
+    const ride = legs[2];
+    expect(floorOf(ride.from.y)).toBe(1);
+    expect(floorOf(ride.to.y)).toBe(4);
+  });
+
+  it("only walks when the step is on the same floor", () => {
+    const legs = planTrip(spot("sigilo"), spot("contact"));
+    expect(legs.map((leg) => leg.kind)).toEqual(["walk"]);
+  });
+
+  it("starts where Bolita is and ends at his spot, then is done", () => {
+    const from = spot("idb");
+    const to = spot("leboncoin");
+    const legs = planTrip(from, to);
+    const total = tripDuration(legs);
+    expect(tripFrame(legs, 0)).toMatchObject({ x: from.x, y: from.y });
+    const end = tripFrame(legs, total);
+    expect(end).toMatchObject({ x: to.x, y: to.y, done: true, arriving: 1 });
+    expect(tripFrame(legs, total / 2).done).toBe(false);
+  });
+
+  it("carries the cabin with him and goes up steadily", () => {
+    const legs = planTrip(spot("idb"), spot("contact"));
+    const total = tripDuration(legs);
+    let previous = Infinity;
+    for (let t = 0; t <= total; t += 10) {
+      const f = tripFrame(legs, t);
+      if (f.riding) {
+        expect(f.cabin).toBeCloseTo(f.y + 14);
+        expect(f.y).toBeLessThanOrEqual(previous);
+        previous = f.y;
+      }
+      if (!f.done) expect(f.arriving).toBeLessThan(1);
+    }
+  });
+
+  it("keeps even the longest ride short", () => {
+    const legs = planTrip(characterAt(0), spot("contact"));
+    expect(legs.find((leg) => leg.kind === "ride")?.ms).toBe(TRIP_RIDE_MAX_MS);
+    expect(tripDuration(legs)).toBeLessThan(5000);
   });
 });

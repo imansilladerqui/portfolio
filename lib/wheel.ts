@@ -97,39 +97,3 @@ export const stepTowards = (
   const ease = 1 - (1 - 0.14) ** frames;
   return current + clamp(diff * ease, -max, max);
 };
-
-/** Shortest and longest menu jump, in ms. */
-export const JUMP_MIN_MS = 2600;
-export const JUMP_MAX_MS = 14000;
-/** Time per screen height travelled on a menu jump, in ms. */
-export const JUMP_MS_PER_SCREEN = 1300;
-
-/**
- * How long a menu jump takes: unhurried, and longer the further it goes, so
- * the elevator ride to floor 4 can be followed floor by floor.
- */
-export const jumpDuration = (distance: number, viewport: number) =>
-  viewport <= 0
-    ? JUMP_MIN_MS
-    : clamp(
-        600 + (Math.abs(distance) / viewport) * JUMP_MS_PER_SCREEN,
-        JUMP_MIN_MS,
-        JUMP_MAX_MS,
-      );
-
-/** Share of a menu jump spent speeding up (and, at the end, slowing down). */
-export const RIDE_RAMP = 0.18;
-
-/**
- * Position (0 to 1) of a menu jump at time t (0 to 1), like an elevator:
- * it speeds up gently, cruises at a steady pace and slows down to stop.
- * Its top speed is only a little above the average, unlike an ease-in-out
- * curve, which doubles it in the middle of the ride.
- */
-export const rideAt = (t: number, ramp = RIDE_RAMP) => {
-  const time = clamp(t, 0, 1);
-  const top = 1 / (1 - ramp);
-  if (time < ramp) return ((top / ramp) * time * time) / 2;
-  if (time > 1 - ramp) return 1 - ((top / ramp) * (1 - time) ** 2) / 2;
-  return (top * ramp) / 2 + top * (time - ramp);
-};
