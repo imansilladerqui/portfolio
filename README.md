@@ -28,8 +28,6 @@ reliable, and genuinely useful.
 On the side I build [SigiloIA](https://chromewebstore.google.com/detail/sigiloia/caaolljjabbmmneghlidoaeflnfhjcnd),
 a Chrome extension that hides personal data before it reaches AI assistants.
 
-[Read recommendations from people I have worked with on LinkedIn →](https://www.linkedin.com/in/imansilladerqui/details/recommendations/)
-
 [Connect with me on LinkedIn →](https://www.linkedin.com/in/imansilladerqui/)
 
 ## ✨ About this project
