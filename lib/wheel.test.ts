@@ -8,10 +8,27 @@ import {
   MAX_NOTCH,
   deltaInPixels,
   detentFactor,
+  hasScrollLeft,
   isVerticalWheel,
   nextWheelTarget,
   stepTowards,
 } from "./wheel";
+
+describe("hasScrollLeft", () => {
+  const box = { scrollHeight: 600, clientHeight: 400 };
+
+  it("knows which ways a tall box can still scroll", () => {
+    expect(hasScrollLeft({ ...box, scrollTop: 0 }, 50)).toBe(true);
+    expect(hasScrollLeft({ ...box, scrollTop: 0 }, -50)).toBe(false);
+    expect(hasScrollLeft({ ...box, scrollTop: 200 }, 50)).toBe(false);
+    expect(hasScrollLeft({ ...box, scrollTop: 200 }, -50)).toBe(true);
+  });
+
+  it("is false for a box that fits, rounding included", () => {
+    const fits = { scrollHeight: 401, clientHeight: 400, scrollTop: 0 };
+    expect(hasScrollLeft(fits, 50)).toBe(false);
+  });
+});
 
 describe("isVerticalWheel", () => {
   it("catches vertical gestures from mice and trackpads alike", () => {

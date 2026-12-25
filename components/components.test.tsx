@@ -231,6 +231,17 @@ describe("BuildingStory", () => {
     });
   });
 
+  it("tells GitHub and LinkedIn apart for screen readers", () => {
+    expect(html).toContain('aria-label="GitHub /imansilladerqui');
+    expect(html).toContain('aria-label="LinkedIn /imansilladerqui');
+  });
+
+  it("names the company of each floor on hover", () => {
+    story.chapters.forEach((c) =>
+      expect(html).toContain(`title="${c.floor}: ${c.company}`),
+    );
+  });
+
   it("links the SigiloIA card to its Chrome Web Store listing", () => {
     expect(html).toContain(`href="${portfolio.story.sideProject.link.href}"`);
     expect(html).toContain(`>${portfolio.story.sideProject.link.label}<`);

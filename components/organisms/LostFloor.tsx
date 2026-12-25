@@ -159,7 +159,7 @@ export const LostFloor = ({
 
     <div className="relative z-10 px-4 pb-8 sm:px-10 lg:flex-1 lg:pb-0">
       <div className="w-full max-w-[440px] rounded-3xl bg-white/95 p-6 text-ink shadow-[0_20px_60px_-20px_rgba(27,21,48,0.45)] sm:p-8 lg:ml-auto">
-        <p className="text-sm font-semibold text-teal">
+        <p className="text-sm font-semibold text-teal-text">
           {stuck ? "Error" : "404"}
         </p>
         <h1 className="mt-2 font-display text-[clamp(1.8rem,3.4vw,2.4rem)] leading-[1.08] font-bold">

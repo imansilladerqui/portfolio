@@ -13,7 +13,7 @@ import {
   SHAFT_X,
   feetY,
   floorY,
-} from "@/components/atoms/BuildingScene";
+} from "@/components/atoms/geometry";
 import { chapterIds, type ChapterId } from "@/types/portfolio";
 
 export const CHARACTER_SCALE = 1.25;
@@ -28,6 +28,9 @@ export const STEPS: ReadonlyArray<{ id: StepId; vh: number }> = [
   { id: "stack", vh: 150 },
   { id: "contact", vh: 140 },
 ];
+
+export const isStepId = (value: string): value is StepId =>
+  STEPS.some((step) => step.id === value);
 
 export const TOTAL_VH = STEPS.reduce((sum, step) => sum + step.vh, 0);
 /** The sticky stage is one viewport tall, so scrolling spans TOTAL_VH - 100. */
@@ -230,6 +233,10 @@ export const legAngle = (x: number, walking: boolean) =>
 export const milestonesReached = (p: number): MilestoneId[] =>
   MILESTONES.filter((m) => clamp(p) >= m.at).map((m) => m.id);
 
+/** The floor (or roof) he has got to at p; undefined while on the street. */
+export const currentMilestone = (p: number): MilestoneId | undefined =>
+  milestonesReached(p).at(-1);
+
 /** Sky: morning in Buenos Aires, evening by the cinema, night on the roof. */
 export const SKY: ReadonlyArray<readonly [number, string, string]> = [
   [0, "#a9dcf5", "#fff1e2"],
@@ -265,7 +272,19 @@ export const skyAt = (p: number): [string, string] => {
   return [top, bottom];
 };
 
+/** Same width as `lg` in globals.css: the scene and the cards switch together. */
 export const DESKTOP_MIN_WIDTH = 900;
+
+/** How the camera frames the building (see viewBoxFor), in world units. */
+export const CAMERA = {
+  desktop: { w: 1600, anchor: 0.62, below: 160, belowShare: 0 },
+  // The card covers the bottom, so the street may scroll under it.
+  phone: { w: 560, anchor: 0.34, below: 0, belowShare: 0.6 },
+  desktopX: -600,
+  minY: ROOF - 260,
+  /** The camera looks this far above his feet. */
+  eye: 60,
+} as const;
 
 /**
  * Visible world window. On desktop the building sits on the right and the
@@ -277,15 +296,15 @@ export const viewBoxFor = (
   height: number,
   focusY: number,
   focusX = SHAFT_X / 2,
+  desktop = width >= DESKTOP_MIN_WIDTH,
 ) => {
-  const desktop = width >= DESKTOP_MIN_WIDTH;
-  const w = desktop ? 1600 : 560;
-  const x = desktop ? -600 : clamp(focusX - w / 2, 40, 1060 - w);
+  const { w, anchor, below, belowShare } = desktop
+    ? CAMERA.desktop
+    : CAMERA.phone;
+  const { minY } = CAMERA;
+  const x = desktop ? CAMERA.desktopX : clamp(focusX - w / 2, 40, 1060 - w);
   const h = (w * height) / Math.max(width, 1);
-  const anchor = desktop ? 0.62 : 0.34;
-  const minY = ROOF - 260;
-  // On phones the card covers the bottom, so the street may scroll under it.
-  const maxY = GROUND + (desktop ? 160 : h * 0.6) - h;
+  const maxY = GROUND + below + h * belowShare - h;
   const y = clamp(focusY - h * anchor, minY, Math.max(minY, maxY));
   return { x, y, w, h };
 };
@@ -441,8 +460,6 @@ export interface TripFrame extends Point {
   cabin: number;
   walking: boolean;
   riding: boolean;
-  /** 0 → 1 over the last walk to his spot: the new card fades in with it. */
-  arriving: number;
   done: boolean;
 }
 
@@ -468,7 +485,6 @@ export const tripFrame = (
         cabin: inShaft ? y + (floorY(0) - feetY(0)) : floorY(floorOf(y)),
         walking: leg.kind === "walk" && k < 1,
         riding: leg.kind === "ride" && k < 1,
-        arriving: last && leg.kind === "walk" ? k : 0,
         done: last && k >= 1,
       };
     }
@@ -480,7 +496,24 @@ export const tripFrame = (
     cabin: GROUND,
     walking: false,
     riding: false,
-    arriving: 1,
     done: true,
   };
+};
+
+/** On a menu trip: time for the old card to go, and again for the new one. */
+export const TRIP_FADE_MS = 300;
+
+/**
+ * Opacity of a step's card, `elapsed` ms into a menu trip. The card he leaves
+ * goes first and the one picked comes up right after it, without waiting for
+ * him to get there. The floors on the way show none.
+ */
+export const tripCardOpacity = (
+  id: StepId,
+  { from, to }: { from: StepId; to: StepId },
+  elapsed: number,
+) => {
+  if (id === to)
+    return from === to ? 1 : clamp((elapsed - TRIP_FADE_MS) / TRIP_FADE_MS);
+  return id === from ? clamp(1 - elapsed / TRIP_FADE_MS) : 0;
 };

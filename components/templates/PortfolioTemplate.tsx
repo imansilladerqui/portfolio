@@ -1,5 +1,6 @@
 import { AnalyticsListener } from "@/components/atoms/AnalyticsListener";
 import { BuildingStory } from "@/components/organisms/BuildingStory";
+import { FIRST_FRAME_SCRIPT } from "@/lib/first-frame";
 import type { Portfolio } from "@/types/portfolio";
 
 export const PortfolioTemplate = ({ portfolio }: { portfolio: Portfolio }) => (
@@ -12,6 +13,8 @@ export const PortfolioTemplate = ({ portfolio }: { portfolio: Portfolio }) => (
     </a>
     <main id="main-content" tabIndex={-1}>
       <BuildingStory portfolio={portfolio} />
+      {/* right after the scene, so it is framed before the first paint */}
+      <script dangerouslySetInnerHTML={{ __html: FIRST_FRAME_SCRIPT }} />
     </main>
     <AnalyticsListener />
   </div>

@@ -7,3 +7,7 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+## Frontend work
+
+- Load the `frontend-skills` skill at the start of every frontend task (components, pages, styles, animation, UI tests, or a UI review), before reading or writing code, and follow it to the end.

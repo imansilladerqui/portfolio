@@ -8,6 +8,13 @@
   --pink: #e0337a;
   --pink-dark: #c42a68;
   --teal: #139c95;
+  /* Teal for small text: readable on white and on the cards at night. */
+  --teal-text: #0f7b75;
+}
+
+@theme {
+  /* 900px, where the scene switches too (DESKTOP_MIN_WIDTH in lib/story.ts) */
+  --breakpoint-lg: 56.25rem;
 }
 
 @theme inline {
@@ -18,6 +25,7 @@
   --color-pink: var(--pink);
   --color-pink-dark: var(--pink-dark);
   --color-teal: var(--teal);
+  --color-teal-text: var(--teal-text);
   --font-sans: var(--font-space-grotesk);
   --font-display: var(--font-space-grotesk);
 }
@@ -123,6 +131,42 @@ button {
 }
 [data-card]:not([data-step="intro"]) {
   opacity: 0;
+}
+
+/* Without JavaScript there is no story to drive: the scene stays put behind
+   the cards, which read as a plain list from top to bottom. */
+@media (scripting: none) {
+  .story {
+    height: auto !important;
+  }
+  .story-stage {
+    position: static;
+    height: auto;
+    overflow: visible;
+  }
+  .story-stage > [data-scene] {
+    position: fixed;
+  }
+  .story-cards {
+    position: relative;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding-top: 5.5rem;
+  }
+  [data-card],
+  [data-card]:not([data-step="intro"]) {
+    opacity: 1;
+    max-height: none;
+    margin-bottom: 0;
+    align-self: flex-start;
+  }
+  /* they need JavaScript, or point at a scroll that is not there */
+  .story-stage nav button,
+  .scroll-reminder {
+    display: none;
+  }
 }
 
 /* The scroll reminder: just the pill with a light outline (a soft dark halo
