@@ -199,7 +199,7 @@ describe("BuildingStory", () => {
 
   it("tells all six jobs with their highlights", () => {
     story.chapters.forEach((chapter) => {
-      expect(html).toContain(chapter.company.replace("&", "&amp;"));
+      expect(html).toContain(chapter.company.replace(/&/g, "&amp;"));
       expect(html).toContain(chapter.role);
       chapter.highlights.forEach((line) =>
         expect(html).toContain(line.replace(/&/g, "&amp;")),
