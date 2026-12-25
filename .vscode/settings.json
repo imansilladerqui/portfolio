@@ -1,3 +1,4 @@
 {
-  "npm.autoDetect": "off"
+  "npm.autoDetect": "off",
+  "postman.settings.dotenv-detection-notification-visibility": false
 }

@@ -3,3 +3,4 @@
 node_modules
 app/icon.png
 pnpm-lock.yaml
+.claude/skills
