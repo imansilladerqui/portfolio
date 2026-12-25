@@ -11,7 +11,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "test:coverage": "vitest run --coverage --reporter=default --reporter=json --outputFile.json=coverage/tests.json"
   },
   "dependencies": {
     "@next/third-parties": "16.5.3",
@@ -26,6 +27,7 @@
     "@types/node": "^26.6.12",
     "@types/react": "19.3.4",
     "@types/react-dom": "^19.3.0",
+    "@vitest/coverage-v8": "^5.1.2",
     "eslint": "^9",
     "eslint-config-next": "16.5.3",
     "jsdom": "^31.3.0",
