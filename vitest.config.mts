@@ -7,6 +7,15 @@ const vitestConfig = defineConfig({
       "@": fileURLToPath(new URL(".", import.meta.url)),
     },
   },
+  test: {
+    coverage: {
+      include: ["{app,components,data,hooks,lib}/**/*.{ts,tsx}"],
+      exclude: ["**/*.test.{ts,tsx}"],
+      reporter: ["text", "text-summary"],
+      // A little under today's numbers: CI fails if coverage really drops.
+      thresholds: { statements: 90, branches: 85, functions: 90, lines: 90 },
+    },
+  },
 });
 
 export default vitestConfig;
