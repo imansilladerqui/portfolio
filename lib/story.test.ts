@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
   GROUND,
@@ -37,7 +38,10 @@ import {
   currentStep,
   easeInOut,
   legAngle,
+  TRIP_FADE_MS,
+  currentMilestone,
   milestonesReached,
+  tripCardOpacity,
   progressFor,
   scrollOffsetFor,
   skyAt,
@@ -305,6 +309,39 @@ describe("skyAt", () => {
   });
 });
 
+describe("currentMilestone", () => {
+  it("is the floor he has got to, not the ones before", () => {
+    expect(currentMilestone(0)).toBeUndefined();
+    expect(currentMilestone(stepWindow("qmenta").center)).toBe("qmenta");
+    expect(currentMilestone(stepWindow("contact").center)).toBe("roof");
+  });
+});
+
+describe("tripCardOpacity", () => {
+  const jump = { from: "idb", to: "contact" } as const;
+
+  it("swaps the cards one after the other, within 0.6 s", () => {
+    expect(tripCardOpacity("idb", jump, 0)).toBe(1);
+    expect(tripCardOpacity("contact", jump, 0)).toBe(0);
+    expect(tripCardOpacity("idb", jump, TRIP_FADE_MS)).toBe(0);
+    expect(tripCardOpacity("contact", jump, TRIP_FADE_MS)).toBe(0);
+    expect(tripCardOpacity("contact", jump, TRIP_FADE_MS * 2)).toBe(1);
+  });
+
+  it("shows none of the floors on the way", () => {
+    [0, 300, 900].forEach((ms) =>
+      expect(tripCardOpacity("qmenta", jump, ms)).toBe(0),
+    );
+  });
+
+  it("keeps the card up when it is the one picked", () => {
+    const same = { from: "idb", to: "idb" } as const;
+    [0, 300, 900].forEach((ms) =>
+      expect(tripCardOpacity("idb", same, ms)).toBe(1),
+    );
+  });
+});
+
 describe("viewBoxFor", () => {
   it("keeps the building on the right on desktop, clear of the text card", () => {
     const box = viewBoxFor(1440, 900, feetY(0));
@@ -324,6 +361,16 @@ describe("viewBoxFor", () => {
       const box = viewBoxFor(390, 844, me.y - 60, me.x);
       expect((me.y - box.y) / box.h).toBeLessThan(0.5);
     });
+  });
+
+  it("switches at the same width as the cards (lg)", () => {
+    const css = readFileSync("app/globals.css", "utf8");
+    const lg = Number(/--breakpoint-lg: ([\d.]+)rem/.exec(css)?.[1]) * 16;
+    expect(DESKTOP_MIN_WIDTH).toBe(lg);
+    expect(viewBoxFor(lg - 1, 700, feetY(0)).w).toBe(560);
+    expect(viewBoxFor(lg, 700, feetY(0)).w).toBe(1600);
+    // a scrollbar narrows the stage, not the media query
+    expect(viewBoxFor(lg - 15, 700, feetY(0), 300, true).w).toBe(1600);
   });
 
   it("keeps the screen's aspect ratio", () => {
@@ -506,7 +553,7 @@ describe("menu trips", () => {
     const total = tripDuration(legs);
     expect(tripFrame(legs, 0)).toMatchObject({ x: from.x, y: from.y });
     const end = tripFrame(legs, total);
-    expect(end).toMatchObject({ x: to.x, y: to.y, done: true, arriving: 1 });
+    expect(end).toMatchObject({ x: to.x, y: to.y, done: true });
     expect(tripFrame(legs, total / 2).done).toBe(false);
   });
 
@@ -521,7 +568,6 @@ describe("menu trips", () => {
         expect(f.y).toBeLessThanOrEqual(previous);
         previous = f.y;
       }
-      if (!f.done) expect(f.arriving).toBeLessThan(1);
     }
   });
 

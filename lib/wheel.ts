@@ -97,3 +97,12 @@ export const stepTowards = (
   const ease = 1 - (1 - 0.14) ** frames;
   return current + clamp(diff * ease, -max, max);
 };
+
+/** True when a scrollable box still has content left in the wheel's direction. */
+export const hasScrollLeft = (
+  box: Pick<Element, "scrollTop" | "scrollHeight" | "clientHeight">,
+  deltaY: number,
+) =>
+  deltaY < 0
+    ? box.scrollTop > 0
+    : box.scrollHeight - box.clientHeight - box.scrollTop > 1;

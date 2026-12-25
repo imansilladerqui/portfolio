@@ -5,6 +5,7 @@
  *   /llms-full.txt for AI assistants and answer engines (llmstxt.org).
  * - AI_CRAWLERS: the AI and search bots that robots.txt names and welcomes.
  */
+import { CONTACT_NAMES } from "@/lib/contact";
 import { portfolio } from "@/lib/content";
 
 export const SITE_URL = "https://www.ignaciomansilladerqui.com";
@@ -182,7 +183,7 @@ export const toMarkdown = ({ full }: { full: boolean }) => {
   lines.push("", "## Contact", "");
   for (const link of story.contact.links)
     lines.push(
-      `- ${link.type === "email" ? "Email" : link.type === "github" ? "GitHub" : "LinkedIn"}: ${link.href.replace(/^mailto:/, "")}`,
+      `- ${CONTACT_NAMES[link.type]}: ${link.href.replace(/^mailto:/, "")}`,
     );
   lines.push(
     "",

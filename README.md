@@ -41,7 +41,7 @@ as you scroll, and each card shows up when he reaches its floor.
 - The scene is hand-drawn SVG; the animation is pure, unit-tested maths in
   `lib/` driven by `requestAnimationFrame`
 - Respects `prefers-reduced-motion`; every card stays in the DOM for screen
-  readers and keyboard users
+  readers and keyboard users, and reads as a list without JavaScript
 - SEO and GEO: JSON-LD, Open Graph images, sitemap, robots, and `llms.txt` /
   `llms-full.txt` for AI assistants
 - Analytics: Vercel Analytics, Speed Insights and Google Tag Manager / GA4
@@ -80,8 +80,10 @@ Both are optional; without them the site runs with no Google analytics.
 app/                 routes, metadata, OG images, sitemap, llms.txt
 components/
   atoms/             building scene, floors, characters, icons
+  molecules/         floor menu, story cards
   organisms/         BuildingStory (the scroll story), LostFloor (404)
   templates/         page shell
+hooks/               what runs the story: animation loop, wheel
 data/portfolio.json  all the copy: jobs, side project, stack, contact
 lib/                 story timeline, wheel pacing, duck, SEO, analytics
 types/               content types

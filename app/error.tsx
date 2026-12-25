@@ -24,7 +24,7 @@ export const ErrorPage = ({
         <button
           type="button"
           onClick={reset}
-          className="cursor-pointer rounded-full bg-pink px-5 py-3 text-sm font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal"
+          className="cursor-pointer rounded-full bg-pink-dark px-5 py-3 text-sm font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal"
         >
           Try again
         </button>
