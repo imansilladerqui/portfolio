@@ -18,6 +18,7 @@ export const assertPortfolio = (value: unknown): Portfolio => {
     !story?.intro?.scrollCue ||
     ids.join() !== chapterIds.join() ||
     !story.sideProject?.title ||
+    !story.tool?.title ||
     !story.stack?.groups?.length ||
     !story.contact?.links?.length
   ) {

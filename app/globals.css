@@ -224,7 +224,8 @@ button {
   filter: brightness(1.06);
 }
 
-/* Bolita's poses: the hush (SigiloIA card) swaps the waving arm and smile. */
+/* Bolita's poses: the hush (SigiloIA card) swaps the waving arm and smile;
+   the notebook (Velko card) swaps both mittens. */
 .bo-pose {
   transition: opacity 0.25s ease;
 }
@@ -233,6 +234,13 @@ button {
   opacity: 0;
 }
 [data-hush="1"] [data-pose="hush"] {
+  opacity: 1;
+}
+[data-note="1"] [data-pose="arm"],
+[data-note="1"] [data-pose="rest"] {
+  opacity: 0;
+}
+[data-note="1"] [data-pose="note"] {
   opacity: 1;
 }
 

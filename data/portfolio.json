@@ -126,6 +126,20 @@
         "href": "https://chromewebstore.google.com/detail/sigiloia/caaolljjabbmmneghlidoaeflnfhjcnd"
       }
     },
+    "tool": {
+      "title": "Velko",
+      "label": "Side project · Claude Code plugin",
+      "text": "A read-only browser for AI agents: it learns a web lookup once, saves it as a shortcut and reruns it with new values in a single call.",
+      "highlights": [
+        "Against Claude Code's standard web tools on 6 real requests, it fully answered 6 of 6 against 1 of 6, and repeated lookups cost 81% less. A small sample, and the README says so.",
+        "It refuses to buy, send or sign in, and never reaches your computer or local network.",
+        "Open source (MIT), written in Python as an MCP server."
+      ],
+      "link": {
+        "label": "Source on GitHub",
+        "href": "https://github.com/imansilladerqui/velko"
+      }
+    },
     "stack": {
       "title": "What's in the backpack",
       "text": "Six floors, six companies, and the tools behind me.",

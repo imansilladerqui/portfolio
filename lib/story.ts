@@ -18,13 +18,15 @@ import { chapterIds, type ChapterId } from "@/types/portfolio";
 
 export const CHARACTER_SCALE = 1.25;
 
-export type StepId = "intro" | ChapterId | "sigilo" | "stack" | "contact";
+export type StepId =
+  "intro" | ChapterId | "sigilo" | "velko" | "stack" | "contact";
 
 /** Text steps, top to bottom, with their height in viewport heights. */
 export const STEPS: ReadonlyArray<{ id: StepId; vh: number }> = [
   { id: "intro", vh: 110 },
   ...chapterIds.map((id) => ({ id, vh: 170 })),
   { id: "sigilo", vh: 130 },
+  { id: "velko", vh: 130 },
   { id: "stack", vh: 150 },
   { id: "contact", vh: 140 },
 ];
@@ -79,7 +81,9 @@ export const currentStep = (p: number): StepId => {
 /** Where Bolita stops on each floor (x), ground floor first. */
 export const STOP_X = [300, 470, 360, 420, 330, 380] as const;
 const ROOF_X = 792;
-/** Roof spots for the stack card (by the water tank) and the contact card. */
+/** Roof spots: Velko (in front of the sign's right leg), the stack card (by
+ * the water tank) and the contact card (under the sign). */
+export const ROOF_VELKO_X = 660;
 export const ROOF_STACK_X = 300;
 export const ROOF_CONTACT_X = 560;
 export const START_X = 930;
@@ -125,9 +129,12 @@ const buildTimeline = () => {
 
   const roof = stepWindow("sigilo");
   ride(YR, ROOF, roof.arrive, ROOF_X);
-  // One move per roof card: he looks out by the elevator (SigiloIA), walks
-  // to the water tank (stack), then to the sign, where he waves (contact).
+  // One move per roof card: he looks out by the elevator (SigiloIA), takes
+  // notes a few steps on (Velko), walks to the water tank (stack), then to
+  // the sign, where he waves (contact).
   path.push([roof.leave, ROOF_X, YR]);
+  const velko = stepWindow("velko");
+  path.push([velko.arrive, ROOF_VELKO_X, YR], [velko.leave, ROOF_VELKO_X, YR]);
   const stack = stepWindow("stack");
   path.push([stack.arrive, ROOF_STACK_X, YR], [stack.leave, ROOF_STACK_X, YR]);
   const contact = stepWindow("contact");
@@ -207,7 +214,12 @@ export interface CharacterState {
   waving: boolean;
   /** Finger to his lips while the SigiloIA (secret) card is up. */
   hushing: boolean;
+  /** Writes in his notebook while the Velko card is up: learn it once. */
+  noting: boolean;
 }
+
+const during = (id: StepId, p: number) =>
+  clamp(p) >= stepWindow(id).arrive && clamp(p) < stepWindow(id).leave;
 
 export const characterAt = (p: number): CharacterState => {
   const { values, moving } = sample(PATH, p);
@@ -218,9 +230,8 @@ export const characterAt = (p: number): CharacterState => {
     y,
     walking: moving && !riding,
     waving: clamp(p) <= PATH[1][0] || clamp(p) >= stepWindow("contact").arrive,
-    hushing:
-      clamp(p) >= stepWindow("sigilo").arrive &&
-      clamp(p) < stepWindow("sigilo").leave,
+    hushing: during("sigilo", p),
+    noting: during("velko", p),
   };
 };
 

@@ -49,6 +49,15 @@ export interface ContactLink {
   href: string;
 }
 
+export interface SideProject {
+  title: string;
+  label: string;
+  text: string;
+  highlights: string[];
+  /** Where to get it (a store listing or the source). */
+  link: { label: string; href: string };
+}
+
 export interface Story {
   sceneLabel: string;
   intro: {
@@ -58,14 +67,10 @@ export interface Story {
     scrollCue: string;
   };
   chapters: StoryChapter[];
-  sideProject: {
-    title: string;
-    label: string;
-    text: string;
-    highlights: string[];
-    /** Where to get it (the Chrome Web Store listing). */
-    link: { label: string; href: string };
-  };
+  /** SigiloIA, the Chrome extension (first roof card). */
+  sideProject: SideProject;
+  /** Velko, the Claude Code plugin (second roof card). */
+  tool: SideProject;
   stack: {
     title: string;
     text: string;

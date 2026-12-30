@@ -224,7 +224,12 @@ export const useStory = () => {
     };
 
     const drawBolita = (
-      pos: Point & { walking: boolean; waving: boolean; hushing: boolean },
+      pos: Point & {
+        walking: boolean;
+        waving: boolean;
+        hushing: boolean;
+        noting: boolean;
+      },
       time: number,
     ) => {
       const bob = pos.walking ? Math.abs(Math.sin(pos.x * 0.09)) * -3 : 0;
@@ -234,6 +239,7 @@ export const useStory = () => {
         `translate(${pos.x} ${pos.y + bob}) scale(${CHARACTER_SCALE})`,
       );
       setAttr(me, "data-hush", pos.hushing ? "1" : "0");
+      setAttr(me, "data-note", pos.noting ? "1" : "0");
       const leg = legAngle(pos.x, pos.walking);
       const wave =
         pos.waving && !reduced ? -150 + Math.sin(time / 180) * 18 : 0;
@@ -309,6 +315,7 @@ export const useStory = () => {
             walking: live.at.walking,
             waving: false,
             hushing: false,
+            noting: false,
           }
         : characterAt(p);
       drawn.current = pos;
