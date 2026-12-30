@@ -141,6 +141,16 @@ export const getStructuredData = () => {
         url: story.sideProject.link.href,
         author: { "@id": personId },
       },
+      {
+        "@type": "SoftwareSourceCode",
+        "@id": `${SITE_URL}/#velko`,
+        name: story.tool.title,
+        programmingLanguage: "Python",
+        license: "https://opensource.org/licenses/MIT",
+        description: story.tool.text,
+        codeRepository: story.tool.link.href,
+        author: { "@id": personId },
+      },
     ],
   };
 };
@@ -177,6 +187,15 @@ export const toMarkdown = ({ full }: { full: boolean }) => {
   );
   if (full)
     lines.push("", ...story.sideProject.highlights.map((h) => `- ${h}`));
+  lines.push(
+    "",
+    `## Side project: ${story.tool.title}`,
+    "",
+    `${story.tool.label}. ${story.tool.text}`,
+    "",
+    `[${story.tool.link.label}](${story.tool.link.href})`,
+  );
+  if (full) lines.push("", ...story.tool.highlights.map((h) => `- ${h}`));
   lines.push("", "## Skills", "");
   for (const group of story.stack.groups)
     lines.push(`- ${group.name}: ${group.items.join(", ")}`);

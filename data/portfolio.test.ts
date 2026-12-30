@@ -64,6 +64,8 @@ describe("portfolio content", () => {
 
   it("has the side project, the stack and three contact links", () => {
     expect(portfolio.story.sideProject.title).toBe("SigiloIA");
+    expect(portfolio.story.tool.title).toBe("Velko");
+    expect(portfolio.story.tool.link.href).toMatch(/^https:\/\/github\.com\//);
     expect(portfolio.story.stack.groups.length).toBeGreaterThanOrEqual(4);
     expect(portfolio.story.contact.links.map((l) => l.type)).toEqual([
       "email",

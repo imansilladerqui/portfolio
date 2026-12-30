@@ -30,7 +30,10 @@ export const FloorNav = ({
     { id: "sigilo", label: story.nav.roof, name: story.nav.roof },
   ];
   const onRoof =
-    active === "sigilo" || active === "stack" || active === "contact";
+    active === "sigilo" ||
+    active === "velko" ||
+    active === "stack" ||
+    active === "contact";
 
   return (
     <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex flex-wrap items-start justify-between gap-2 p-3 sm:p-4">

@@ -26,6 +26,7 @@ import type { Portfolio } from "@/types/portfolio";
 /** What each scroll stretch reports when seen (see AnalyticsListener). */
 const VIEW_NAMES: Partial<Record<string, string>> = {
   sigilo: "side_project",
+  velko: "side_project_velko",
   stack: "stack",
   contact: "contact",
 };

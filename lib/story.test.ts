@@ -19,6 +19,7 @@ import {
   STREET_Y,
   ROOF_CONTACT_X,
   ROOF_STACK_X,
+  ROOF_VELKO_X,
   STEPS,
   STOP_X,
   TOTAL_VH,
@@ -76,6 +77,7 @@ describe("steps", () => {
       "intro",
       ...chapterIds,
       "sigilo",
+      "velko",
       "stack",
       "contact",
     ]);
@@ -195,13 +197,14 @@ describe("characterAt", () => {
     });
   });
 
-  it("does one move per roof card: elevator, water tank, then the sign", () => {
-    const xs = (["sigilo", "stack", "contact"] as const).map(
+  it("does one move per roof card: elevator, notebook, tank, then the sign", () => {
+    const xs = (["sigilo", "velko", "stack", "contact"] as const).map(
       (id) => characterAt(stepWindow(id).center).x,
     );
-    expect(new Set(xs).size).toBe(3);
-    expect(xs[1]).toBe(ROOF_STACK_X);
-    expect(xs[2]).toBe(ROOF_CONTACT_X);
+    expect(new Set(xs).size).toBe(4);
+    expect(xs[1]).toBe(ROOF_VELKO_X);
+    expect(xs[2]).toBe(ROOF_STACK_X);
+    expect(xs[3]).toBe(ROOF_CONTACT_X);
     expect(characterAt(stepWindow("stack").center).waving).toBe(false);
     expect(characterAt(stepWindow("contact").center).waving).toBe(true);
   });
@@ -209,14 +212,28 @@ describe("characterAt", () => {
   it("hushes, finger to his lips, only on the SigiloIA card", () => {
     expect(characterAt(stepWindow("sigilo").center).hushing).toBe(true);
     expect(characterAt(stepWindow("sigilo").center).waving).toBe(false);
-    for (const id of ["leboncoin", "stack", "contact"] as const)
+    for (const id of ["leboncoin", "velko", "stack", "contact"] as const)
       expect(characterAt(stepWindow(id).center).hushing).toBe(false);
     expect(characterAt(0).hushing).toBe(false);
     expect(characterAt(1).hushing).toBe(false);
   });
 
+  it("writes in his notebook only on the Velko card, standing still", () => {
+    const me = characterAt(stepWindow("velko").center);
+    expect(me).toMatchObject({
+      noting: true,
+      hushing: false,
+      waving: false,
+      walking: false,
+    });
+    for (const id of ["leboncoin", "sigilo", "stack", "contact"] as const)
+      expect(characterAt(stepWindow(id).center).noting).toBe(false);
+    expect(characterAt(0).noting).toBe(false);
+    expect(characterAt(1).noting).toBe(false);
+  });
+
   it("is on the roof for the roof cards", () => {
-    (["sigilo", "stack", "contact"] as const).forEach((id) => {
+    (["sigilo", "velko", "stack", "contact"] as const).forEach((id) => {
       expect(characterAt(stepWindow(id).center).y).toBe(ROOF - 14);
     });
   });
@@ -246,8 +263,11 @@ describe("characterAt", () => {
   });
 
   it("moves smoothly: no jumps between close frames", () => {
-    DENSE.slice(1).forEach((p, i) => {
-      const a = characterAt(DENSE[i]);
+    // about 1.3 samples per viewport height of scroll, so the bound is per
+    // scroll distance and does not tighten when a step is added
+    const frames = steps(Math.ceil(TOTAL_VH * 1.3));
+    frames.slice(1).forEach((p, i) => {
+      const a = characterAt(frames[i]);
       const b = characterAt(p);
       expect(Math.hypot(b.x - a.x, b.y - a.y)).toBeLessThan(30);
     });

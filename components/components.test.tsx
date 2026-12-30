@@ -33,6 +33,11 @@ describe("Bolita", () => {
     expect(count(html, /data-origin="[-\d.]+ [-\d.]+"/g)).toBe(3);
   });
 
+  it("has a hidden notebook pose that swaps both mittens", () => {
+    expect(html).toContain('data-pose="note"');
+    expect(html).toContain('data-pose="rest"');
+  });
+
   it("has a hidden hush pose that swaps the arm and the smile", () => {
     expect(html).toContain('data-pose="hush"');
     expect(html).toContain('data-pose="arm"');
@@ -223,8 +228,8 @@ describe("BuildingStory", () => {
     const external = [...html.matchAll(/<a [^>]*target="_blank"[^>]*>/g)].map(
       (m) => m[0],
     );
-    // GitHub, LinkedIn and the SigiloIA listing on the Chrome Web Store
-    expect(external.length).toBe(3);
+    // GitHub, LinkedIn, the SigiloIA listing and Velko's source on GitHub
+    expect(external.length).toBe(4);
     external.forEach((tag) => {
       expect(tag).toContain('rel="noopener noreferrer"');
       expect(tag).toContain(portfolio.a11y.externalLink);
@@ -249,6 +254,12 @@ describe("BuildingStory", () => {
 
   it("shows the SigiloIA extension icon next to its title", () => {
     expect(html).toContain('src="/_next/image?url=%2Flogos%2Fsigiloia.png');
+  });
+
+  it("links the Velko card to its source on GitHub", () => {
+    expect(html).toContain(portfolio.story.tool.title);
+    expect(html).toContain(`href="${portfolio.story.tool.link.href}"`);
+    expect(html).toContain('data-track-target="velko_github"');
   });
 
   it("has an integrated nav: the IMD logo and one button per floor plus roof", () => {
@@ -284,6 +295,7 @@ describe("BuildingStory", () => {
     expect(views).toEqual([
       ...story.chapters.map((c) => `floor_${c.id}`),
       "side_project",
+      "side_project_velko",
       "stack",
       "contact",
     ]);

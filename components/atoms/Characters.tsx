@@ -319,7 +319,9 @@ export const Bolita = () => (
     <rect x={6} y={-26.5} width={4.2} height={6} rx={2} fill="#e0337a" />
 
     {/* left mitten resting, right mitten waves */}
-    <Mitten side={-1} />
+    <g data-pose="rest" className="bo-pose">
+      <Mitten side={-1} />
+    </g>
     <g data-pose="arm" className="bo-pose">
       <g data-pivot="arm" data-origin="30 -42">
         <Mitten side={1} />
@@ -346,6 +348,54 @@ export const Bolita = () => (
         fill="url(#bo-limb)"
         stroke="#e9b9a6"
         strokeWidth={0.6}
+      />
+    </g>
+
+    {/* note: he writes in a small teal notebook (Velko card: learn it once) */}
+    <g data-pose="note" className="bo-pose" opacity={0}>
+      <path
+        d="M-31 -40 Q-26 -30 -18 -29"
+        stroke="url(#bo-limb)"
+        strokeWidth={11}
+        strokeLinecap="round"
+        fill="none"
+      />
+      <g transform="rotate(-8 -2 -27)">
+        <rect x={-17} y={-38} width={30} height={22} rx={3} fill="#139c95" />
+        <rect x={-15} y={-36.5} width={26} height={19} rx={2} fill="#fffaf2" />
+        <path
+          d="M-12 -32 h18 M-12 -27.5 h13 M-12 -23 h16"
+          stroke="#a9bccb"
+          strokeWidth={1.3}
+          strokeLinecap="round"
+        />
+      </g>
+      <rect
+        x={-23}
+        y={-35}
+        width={13}
+        height={13}
+        rx={6.5}
+        fill="url(#bo-limb)"
+      />
+      <path
+        d="M31 -40 Q24 -30 15 -27"
+        stroke="url(#bo-limb)"
+        strokeWidth={11}
+        strokeLinecap="round"
+        fill="none"
+      />
+      <g transform="rotate(38 7 -25)">
+        <rect x={5.4} y={-36} width={3.4} height={13} rx={1} fill="#f2b84b" />
+        <path d="M5.4 -23 h3.4 l-1.7 3.4 Z" fill="#5a2438" />
+      </g>
+      <rect
+        x={9}
+        y={-33}
+        width={13}
+        height={13}
+        rx={6.5}
+        fill="url(#bo-limb)"
       />
     </g>
   </g>
